@@ -1,0 +1,64 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{url}
+\begin{document}
+\section*{Escopo de variáveis em Smalltalk e Kotlin}
+
+Para comparar o escopo de variáveis nas duas linguagens, utilizamos o mesmo exemplo. O programa declara a variável \texttt{turma} antes de um bloco condicional e a variável \texttt{aluno} dentro dele. No interior do bloco, utiliza ambas para imprimir a mensagem \texttt{Ana estuda na turma de Computação}. Após o término do bloco, utiliza novamente a variável externa para imprimir \texttt{Turma: Computação}.
+
+As duas linguagens apresentam, nesse exemplo, a mesma regra de \textbf{escopo léxico}: a posição da declaração no código determina onde o nome da variável pode ser utilizado. O bloco interno tem acesso a \texttt{turma}, declarada no escopo externo. Já o nome \texttt{aluno} é local ao bloco em que foi declarado.
+
+O escopo determina onde um nome é visível, enquanto a tipagem trata dos tipos dos valores e das operações aplicáveis a eles. Assim, a tipagem estática de Kotlin e a tipagem dinâmica de Smalltalk coexistem com a mesma regra de visibilidade no caso analisado.
+
+A execução confirmou o acesso às duas variáveis dentro do bloco e o acesso a \texttt{turma} após seu término. Como verificação complementar, pode-se tentar imprimir \texttt{aluno} depois do bloco e registrar o diagnóstico produzido por cada ambiente. Essa tentativa ainda não foi realizada no experimento descrito.
+
+\section*{Tipos primitivos em Smalltalk e Kotlin}
+
+O cadastro de uma aluna permite comparar dois tipos de valores usados nas duas linguagens: o inteiro que representa a idade e o booleano que indica a matrícula. Em Kotlin, inteiros, números de ponto flutuante, caracteres e booleanos estão entre os tipos básicos. No código, esses valores oferecem operações como os demais objetos, mesmo quando a JVM emprega uma representação primitiva.\footnote{Documentação oficial de Kotlin, \emph{Types overview}: \url{https://kotlinlang.org/docs/types-overview.html}.} Em GNU Smalltalk, números, caracteres e booleanos são objetos que respondem a mensagens.\footnote{\emph{GNU Smalltalk User's Guide}, capítulo \emph{Tutorial}: \url{https://www.gnu.org/software/smalltalk/manual/gst.html}.}
+
+\textbf{Inteiros.} No programa Kotlin, \texttt{val idade: Int = 20} explicita o tipo da idade. Se escrevêssemos apenas \texttt{val idade = 20}, o compilador também inferiria \texttt{Int} a partir do literal. No programa Smalltalk, declaramos o nome \texttt{idade} e escrevemos \texttt{idade := 20}. O objeto associado ao nome é um inteiro. Ao receber a mensagem \texttt{printString}, ele fornece a representação textual que o programa usa para imprimir \texttt{Idade: 20}.
+
+\textbf{Booleanos.} Em Kotlin, a declaração \texttt{val matriculado: Boolean = true} indica que o dado admite os valores \texttt{true} e \texttt{false}. Uma condição como \texttt{if (matriculado)} é válida porque seu tipo é booleano.\footnote{Documentação oficial de Kotlin, \emph{Booleans}: \url{https://kotlinlang.org/docs/booleans.html}.} Em Smalltalk, \texttt{matriculado := true} associa o nome ao objeto \texttt{true}. Para tomar uma decisão, o programa poderia enviar a esse objeto a mensagem \texttt{ifTrue:} com um bloco a executar. No cadastro, as duas versões apenas consultam o valor e imprimem \texttt{Matriculado: true}.
+
+A diferença de projeto aparece quando se usa o dado. Em Kotlin, o tipo declarado ou inferido permite ao compilador identificar, antes da execução, o uso de uma idade inteira como condição de um \texttt{if}. Em Smalltalk, o mesmo nome pode designar objetos de classes diferentes ao longo da execução. Isso dá flexibilidade ao programador, mas exige que cada objeto entenda as mensagens que recebe. A saída idêntica do cadastro mostra que as duas linguagens expressam os mesmos dados; a comparação do código explica as diferentes garantias oferecidas ao utilizá-los.
+
+\section*{Representação dos tipos em Smalltalk e Kotlin}
+
+A tabela reúne tipos e classes de uso comum por categoria. A leitura de cada linha indica como representar dados com a mesma finalidade em Kotlin e em GNU Smalltalk. As regras de representação e as operações disponíveis podem variar entre as duas linguagens.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.25\linewidth}p{0.30\linewidth}p{0.36\linewidth}@{}}
+\hline
+\textbf{Categoria} & \textbf{Kotlin} & \textbf{GNU Smalltalk} \\
+\hline
+Inteiros & \texttt{Byte}, \texttt{Short}, \texttt{Int}, \texttt{Long} & \texttt{SmallInteger}, \texttt{LargeInteger} \\
+Ponto flutuante & \texttt{Float}, \texttt{Double} & \texttt{Float} e suas subclasses \\
+Booleanos & \texttt{Boolean} & \texttt{Boolean}, com as subclasses \texttt{True} e \texttt{False} \\
+Caractere & \texttt{Char} & \texttt{Character} \\
+Texto & \texttt{String} & \texttt{String} \\
+Vetor de tamanho fixo & \texttt{Array<T>}, \texttt{IntArray} & \texttt{Array} \\
+Sequência expansível & \texttt{MutableList<T>} & \texttt{OrderedCollection} \\
+Conjunto & \texttt{Set<T>} & \texttt{Set} \\
+Mapa de chaves e valores & \texttt{Map<K, V>} & \texttt{Dictionary} \\
+Ausência de valor & \texttt{null} em tipos anuláveis, como \texttt{Int?} & \texttt{nil}, instância de \texttt{UndefinedObject} \\
+\hline
+\end{tabular}
+\end{center}
+
+Em Kotlin, \texttt{T}, \texttt{K} e \texttt{V} indicam, respectivamente, o tipo dos elementos, das chaves e dos valores de uma coleção. No cadastro, o compilador infere \texttt{List<Int>} para a lista de notas. Em GNU Smalltalk, o literal \verb|#(7 9)| cria um \texttt{Array}, e a mensagem \texttt{class} permite consultar a classe de cada elemento durante a execução.
+
+\textbf{Faixa dos inteiros.} Em Kotlin/JVM, \texttt{Int} representa inteiros com sinal em 32 bits, de $-2^{31}$ a $2^{31}-1$. A soma de dois valores desse tipo também produz um \texttt{Int}.\footnote{Documentação oficial de Kotlin, \emph{Numbers}, seções sobre tipos inteiros e transbordamento: \url{https://kotlinlang.org/docs/numbers.html}.} No contêiner de 64 bits com GNU Smalltalk 3.2.5, consultamos \texttt{SmallInteger smallest} e \texttt{SmallInteger largest}. A faixa observada foi de $-2^{62}$ a $2^{62}-1$. Esse intervalo descreve a classe \texttt{SmallInteger} na máquina virtual utilizada; o sistema também representa inteiros maiores.
+
+\textbf{Experimento de fronteira.} Somamos 1 ao mesmo valor inicial, $2^{31}-1$, nos dois ambientes. Em Kotlin, partimos de uma variável inicializada com \texttt{Int.MAX\_VALUE}. O resultado foi $-2^{31}$ (\texttt{-2147483648}): a soma ultrapassou o máximo e retornou ao mínimo de \texttt{Int}. Em GNU Smalltalk, a expressão \texttt{2147483647 + 1} produziu \texttt{2147483648}, ainda da classe \texttt{SmallInteger}.
+
+Para observar a mudança de representação em GNU Smalltalk, avaliamos também \texttt{SmallInteger largest + 1}. O resultado foi $2^{62}$ (\texttt{4611686018427387904}), agora da classe \texttt{LargePositiveInteger}. Para um contador em Kotlin, a largura fixa permite conhecer a faixa de antemão, mas cabe ao programador prever se a soma pode excedê-la e, nesse caso, escolher um tipo com capacidade suficiente antes da operação. Em GNU Smalltalk, a mesma expressão de soma preservou o valor matemático ao cruzar a fronteira, transferindo ao ambiente de execução a escolha da representação.
+
+\section*{Expressões aritméticas, relacionais e lógicas em Smalltalk e Kotlin}
+
+Para comparar as três categorias de expressões, utilizamos uma regra de aprovação que exige média igual ou superior a 7 e frequência de pelo menos 75\%. A expressão aritmética calcula a média das notas 6 e 8. Em Kotlin, escrevemos \texttt{(6 + 8) / 2} com operandos inteiros. Em GNU Smalltalk, usamos \texttt{(6 + 8) // 2}. Com essas entradas, ambas produzem 7. Em seguida, a expressão relacional \texttt{media >= 7} produz um valor booleano, armazenado em \texttt{notaSuficiente}.
+
+A expressão lógica combina o resultado da comparação com a frequência observada de 80\%. Em Kotlin, \texttt{notaSuficiente \&\& (80 >= 75)} usa o operador de conjunção \texttt{\&\&}. Em GNU Smalltalk, \texttt{notaSuficiente and: [80 >= 75]} envia a mensagem \texttt{and:} ao objeto booleano e passa a segunda comparação em um bloco. Nas duas construções, a condição de frequência só precisa ser avaliada quando a condição de nota é verdadeira.
+
+Na execução, os dois programas imprimiram média 7, nota suficiente \texttt{true} e aprovação \texttt{true}. A média coincidiu exatamente com o mínimo exigido, ilustrando por que a regra usa \texttt{>=} para incluir a igualdade. A diferença de projeto aparece na leitura da última expressão. Em Kotlin, o leitor reconhece a conjunção pelo símbolo \texttt{\&\&}. Em Smalltalk, a palavra \texttt{and:} nomeia a operação, e a leitura dos colchetes exige compreender o papel do bloco no envio da mensagem.
+\end{document}

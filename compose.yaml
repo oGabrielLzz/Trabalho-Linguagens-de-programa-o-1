@@ -1,0 +1,13 @@
+services:
+  smalltalk:
+    build: ./docker/smalltalk
+    volumes:
+      - ./linguagem-historica:/codigo:ro
+    working_dir: /codigo
+    entrypoint: ["sh", "/codigo/executar.sh"]
+  kotlin:
+    build: ./docker/kotlin
+    volumes:
+      - ./linguagem-contemporanea:/codigo:ro
+    working_dir: /codigo
+    entrypoint: ["sh", "/codigo/executar.sh"]
