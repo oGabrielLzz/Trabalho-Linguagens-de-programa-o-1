@@ -18,6 +18,12 @@ multiparadigma do Kotlin, que aposta em tipagem estática avançada, inferência
 permitindo assim comparar diretamente como a evolução das decisões de projeto transformou os trade-offs entre flexibilidade em tempo de execução e a segurança de tipos,
 previsibilidade e confiabilidade no paradigma orientado a objetos.
 
+## Estudo comparativo
+
+O [relatório](docs/relatorio/main.tex) reúne os 29 tópicos da disciplina. A abertura apresenta contexto histórico, paradigmas, implementação, propriedades desejáveis e amarrações. Os experimentos investigam quando uma mudança pode ser verificada na compilação e quando seu efeito só aparece ao executar o programa.
+
+Smalltalk surgiu da pesquisa do Xerox PARC sobre computação pessoal como meio de expressão e aprendizagem. Kotlin nasceu da necessidade de evoluir produtos Java da JetBrains preservando bibliotecas e ferramentas. A síntese final compara três decisões nos exemplos do grupo: como introduzir novas regras, como carregar ou distribuir código e como lidar com inteiros que crescem além da representação inicial. Para sistemas acadêmicos, a conclusão propõe combinar a experimentação interativa de Smalltalk com os contratos de tipos e módulos de Kotlin. As [fontes históricas](docs/referencias.md) fundamentam o contexto.
+
 ## Como executar os exemplos
 
 Na raiz do repositório, com o Docker em execução, confira o acesso ao motor e ao Compose. O primeiro build precisa de internet para baixar as ferramentas.
@@ -72,6 +78,31 @@ docker compose run --rm kotlin memoria
 | `memoria` | Duas referências compartilham uma lista. Remover um item da cópia preserva a original. |
 | `modularizacao` | O programa usa um cálculo definido em outro arquivo. Kotlin importa a função de um pacote e GNU Smalltalk carrega a classe com `fileIn:`. |
 | `tipos` | Inteiro, booleano, texto e coleção representam os dados de uma aluna. |
+| `strings` | Compare o tamanho de Ana e A😊, o primeiro caractere e a alteração de Ana para Eva. |
+| `variaveis` | Duas inscrições mostram a diferença entre reatribuir um contador e alterar uma coleção. |
+| `coleta` | A lista anterior continua acessível por outra referência após a reatribuição. |
+| `comandos` | Busca a primeira nota maior ou igual a 7 com seleção, repetição e retorno antecipado. |
+| `expressoes-comandos` | Compara o valor de uma atribuição, de uma condicional e de um bloco no cálculo de notas. |
+| `subprogramas` | Uma função ou método recebe uma nota e devolve a situação para quem fez a chamada. |
+| `boletim` | Tópicos 18 a 29: parâmetros, funções como valores, abstração, TADs, encapsulamento, módulos, compilação separada, polimorfismo, genéricos, sobrecarga e exceções. |
+
+Para executar o boletim nas duas linguagens:
+
+```sh
+docker compose run --rm smalltalk boletim
+docker compose run --rm kotlin boletim
+```
+
+Em Kotlin, o serviço compila a biblioteca e o cliente em JARs distintos. Em Smalltalk, o cliente carrega as definições do boletim antes das chamadas. A saída termina com `Registradas após a falha: 1` nas duas versões. A análise está no [relatório](docs/relatorio/main.tex).
+
+
+Para reproduzir a comparação de strings:
+
+```sh
+docker compose run --rm smalltalk strings
+docker compose run --rm kotlin strings
+```
+
 
 ## Uso de Inteligência Artificial
 

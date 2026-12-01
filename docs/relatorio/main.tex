@@ -2,6 +2,45 @@
 \usepackage[T1]{fontenc}
 \usepackage{url}
 \begin{document}
+\begin{center}
+{\Large\bfseries Smalltalk e Kotlin: um estudo comparativo}\\[0.4em]
+Linguagens de Programação --- Universidade Federal de Viçosa, Campus Florestal
+\end{center}
+
+\section*{Introdução}
+
+Uma regra de aprovação escolar pode ser escrita nas duas linguagens em poucas linhas. A questão que orienta este trabalho aparece quando alguém precisa mudar essa regra: como descobrir quais objetos podem executá-la, em que momento uma incompatibilidade será percebida e quanto do programa será necessário alterar? Escolhemos Smalltalk e Kotlin porque ambas permitem organizar um sistema em objetos, mas atribuem responsabilidades diferentes ao compilador, ao ambiente de execução e ao programador.
+
+Comparamos cada conceito por meio de problemas pequenos, com as mesmas entradas sempre que possível. Um cadastro permite examinar tipos e escopo; um boletim permite acompanhar a mesma regra desde a declaração dos parâmetros até a proteção de seus dados. Executamos os exemplos com GNU Smalltalk 3.2.5 e Kotlin/JVM 2.4.21 sobre o JDK 21. Os resultados descrevem essas implementações. Para reconstruir as motivações originais, recorremos aos relatos de seus projetistas.
+
+\section*{Contexto histórico e objetivos de projeto}
+
+No início da década de 1970, Alan Kay e o Learning Research Group do Xerox PARC investigavam como um computador pessoal poderia servir de meio de expressão. O desafio aparecia com clareza quando o usuário era uma criança: para explorar uma ideia por meio de uma animação ou simulação, ela precisava conseguir construir o modelo, observar seu comportamento e modificá-lo. Nesse contexto surgiu Smalltalk-72. Dan Ingalls teve papel central na implementação, e Adele Goldberg contribuiu para as experiências de ensino e para o desenvolvimento do sistema. A comunicação por mensagens e o ambiente interativo permitiam organizar um modelo em objetos e experimentar mudanças no sistema em execução.\footnote{Alan C. Kay, \emph{The Early History of Smalltalk}, HOPL-II, 1993. Relato do projetista: \url{https://doi.org/10.1145/155360.155364}.}
+
+Quando a JetBrains concebeu Kotlin em 2010 e apresentou publicamente o projeto em 2011, o ponto de partida era uma base extensa de software Java. A equipe queria expressar operações com menos código repetitivo e continuar usando bibliotecas, ferramentas e componentes já em produção. Uma migração que exigisse reescrever tudo de uma vez seria pouco viável; aumentar o tempo de compilação também prejudicaria o trabalho diário. Por isso, a interoperabilidade com Java, a adoção gradual e a velocidade de compilação foram requisitos de projeto. A tipagem estática com inferência permitiu reduzir anotações repetidas e conservar informações que o compilador e a IDE podem usar para verificar chamadas.\footnote{JetBrains, \emph{Why JetBrains needs Kotlin}, 2011: \url{https://blog.jetbrains.com/kotlin/2011/08/why-jetbrains-needs-kotlin/}; retrospectiva da equipe, 2015: \url{https://blog.jetbrains.com/kotlin/2015/11/the-kotlin-language-1-0-beta-is-here/}.}
+
+\section*{Paradigmas}
+
+O boletim mostra como as duas linguagens combinam estado e comportamento. Em Smalltalk, até uma decisão pode ser expressa enviando uma mensagem a um booleano, com blocos que descrevem as alternativas. Em Kotlin, o boletim é um objeto, a decisão pode usar a expressão \texttt{if}, e uma regra independente pode ser uma função de nível superior. O ajuste de notas também evidencia uma aproximação: passamos um bloco a \texttt{collect:} em Smalltalk e uma lambda a \texttt{map} em Kotlin. Ambas tratam comportamento como valor; Kotlin reúne recursos orientados a objetos, imperativos e funcionais, enquanto Smalltalk integra os blocos ao seu modelo de objetos e mensagens.
+
+\section*{Implementação e execução}
+
+No GNU Smalltalk, o executável \texttt{gst} carrega o arquivo-fonte em um ambiente com uma imagem de objetos. Os métodos são compilados para instruções da máquina virtual. Isso explica como o cliente do boletim pôde carregar as definições com \texttt{fileIn:} e enviar mensagens às classes recém-carregadas. Em Kotlin/JVM, o compilador \texttt{kotlinc} gera arquivos de classe com bytecode para a JVM, que podem ser agrupados em um JAR. Compilamos a biblioteca do boletim e depois o cliente, fornecendo o JAR da biblioteca como dependência. A JVM executa esse bytecode e pode compilar trechos para código nativo durante a execução. O experimento verificou o carregamento e a compilação separada; não mediu otimizações ou velocidade.\footnote{GNU, \emph{GNU Smalltalk User's Guide}: \url{https://www.gnu.org/software/smalltalk/manual/gst.html}. JetBrains, \emph{Kotlin command-line compiler}: \url{https://kotlinlang.org/docs/command-line.html}.}
+
+\section*{Propriedades desejáveis}
+
+\textbf{Legibilidade.} Na chamada Smalltalk \verb|Escola aprovada: 6 minimo: 5|, o próprio seletor identifica o papel dos dois números. Kotlin oferece uma leitura igualmente explícita com argumentos nomeados, mas também permite uma chamada posicional mais curta. Quem lê a forma posicional precisa conhecer a ordem declarada.
+
+\textbf{Redigibilidade.} Para oferecer o mínimo usual de 7, Kotlin permite declarar o valor padrão na assinatura. Em Smalltalk, escrevemos um segundo método que fornece o 7 ao método principal. Isso exige uma definição adicional e permite dar à operação abreviada um seletor próprio.
+
+\textbf{Confiabilidade.} No boletim Kotlin, o parâmetro \texttt{Int} restringe o tipo de entrada; a nota 11 continua sendo um inteiro válido e precisa de uma verificação de faixa. Em GNU Smalltalk, o método verifica tanto o tipo quanto a faixa. Nas duas execuções, a operação rejeitada preservou a quantidade de notas. Essa observação localiza a garantia com precisão: parte dela pode vir da assinatura, mas a regra acadêmica depende da validação anterior à inserção.
+
+\section*{Identificadores e amarrações}
+
+No cadastro, \verb|val idade: Int = 20| declara e inicializa um nome em Kotlin. O compilador também pode inferir \texttt{Int} se a anotação for omitida. Em GNU Smalltalk, \verb!| idade |! declara a temporária e \verb|idade := 20| associa esse nome a um objeto. Os dois exemplos usam identificadores sensíveis a maiúsculas e minúsculas. Em Kotlin, palavras reservadas podem ser usadas como identificadores entre crases. Em Smalltalk, os dois-pontos de um seletor como \texttt{registrar:} indicam que a mensagem recebe um argumento.\footnote{JetBrains, \emph{Kotlin language specification}, gramática léxica: \url{https://kotlinlang.org/spec/syntax-and-grammar.html}. GNU, \emph{GNU Smalltalk User's Guide}, gramática da linguagem.}
+
+Há ainda duas decisões em momentos diferentes. O compilador Kotlin pode verificar que uma variável do tipo \texttt{Regra} oferece \texttt{aceita}, mas a implementação executada depende do objeto recebido. Em Smalltalk, enviar \texttt{aceita:} também seleciona o método a partir do receptor durante a execução. Assim, conhecer estaticamente o tipo de um nome e escolher dinamicamente o comportamento de um objeto são mecanismos compatíveis, como confirma o exemplo das duas regras de aprovação.
+
 \section*{Escopo de variáveis em Smalltalk e Kotlin}
 
 Para comparar o escopo de variáveis nas duas linguagens, utilizamos o mesmo exemplo. O programa declara a variável \texttt{turma} antes de um bloco condicional e a variável \texttt{aluno} dentro dele. No interior do bloco, utiliza ambas para imprimir a mensagem \texttt{Ana estuda na turma de Computação}. Após o término do bloco, utiliza novamente a variável externa para imprimir \texttt{Turma: Computação}.
@@ -54,6 +93,101 @@ Em Kotlin, \texttt{T}, \texttt{K} e \texttt{V} indicam, respectivamente, o tipo 
 
 Para observar a mudança de representação em GNU Smalltalk, avaliamos também \texttt{SmallInteger largest + 1}. O resultado foi $2^{62}$ (\texttt{4611686018427387904}), agora da classe \texttt{LargePositiveInteger}. Para um contador em Kotlin, a largura fixa permite conhecer a faixa de antemão, mas cabe ao programador prever se a soma pode excedê-la e, nesse caso, escolher um tipo com capacidade suficiente antes da operação. Em GNU Smalltalk, a mesma expressão de soma preservou o valor matemático ao cruzar a fronteira, transferindo ao ambiente de execução a escolha da representação.
 
+\section*{Tipos compostos em Smalltalk e Kotlin}
+
+Uma secretaria precisa guardar o nome e a idade de cada aluna e localizar seu cadastro pela matrícula. Esse problema envolve dois tipos compostos. O \emph{produto cartesiano} reúne os campos de um cadastro: cada valor combina um nome com uma idade. O \emph{mapeamento} associa uma chave a um valor: neste caso, a matrícula identifica o cadastro que será consultado.
+
+\textbf{Produto cartesiano.} Em Kotlin, podemos declarar o registro em uma linha:
+\begin{verbatim}
+data class Aluna(val nome: String, val idade: Int)
+\end{verbatim}
+A expressão \texttt{Aluna("Ana", 20)} constrói um valor do produto $\texttt{String} \times \texttt{Int}$. Os nomes dos campos distinguem o papel de cada componente, e a declaração permite ao compilador verificar os argumentos do construtor. Em GNU Smalltalk, podemos representar o mesmo registro com uma classe \texttt{Aluna} que mantém duas variáveis de instância, \texttt{nome} e \texttt{idade}. A classe pode oferecer uma mensagem de criação, como \texttt{Aluna nome: 'Ana' idade: 20}, e métodos de consulta. Assim, o cliente solicita a idade enviando \texttt{aluna idade}. Se a classe exigir que a idade seja inteira, cabe à implementação verificar essa condição ao receber o valor.
+
+\textbf{Mapeamento.} Com o cadastro guardado na variável \texttt{ana}, podemos associá-lo à matrícula \texttt{A01}. Os trechos abaixo mostram como construir o índice e consultar a mesma chave nas duas linguagens.
+
+\noindent Kotlin:
+\begin{verbatim}
+val cadastros: Map<String, Aluna> = mapOf("A01" to ana)
+println(cadastros.getValue("A01").nome)
+\end{verbatim}
+\noindent GNU Smalltalk:
+\begin{verbatim}
+cadastros := Dictionary new.
+cadastros at: 'A01' put: ana.
+((cadastros at: 'A01') nome) displayNl.
+\end{verbatim}
+
+Nos dois trechos, a consulta recupera a aluna associada à matrícula e em ambas as execuções a saída foi \texttt{Ana}. Em Kotlin, \texttt{Map<String, Aluna>} explicita que as chaves são textos e os valores são cadastros. O compilador pode, portanto, verificar o acesso à propriedade \texttt{nome} a partir do tipo do valor recuperado. Em GNU Smalltalk, o dicionário pode reunir objetos de classes diferentes. Essa flexibilidade permite consultar pelo mesmo código qualquer objeto que responda à mensagem \texttt{nome}, mas uma entrada incompatível pode provocar uma falha quando a consulta for executada.
+
+\section*{Strings em Smalltalk e Kotlin}
+
+Quanto mede um texto formado pela letra A e por um emoji sorridente (ponto de código U+1F60A)? Gravamos os dois arquivos-fonte em UTF-8 e comparamos esse texto com o nome \texttt{Ana}. A tabela registra as saídas de Kotlin/JVM e GNU Smalltalk 3.2.5 nos contêineres do trabalho.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lcc@{}}
+\hline
+\textbf{Consulta} & \textbf{Kotlin/JVM} & \textbf{GNU Smalltalk} \\
+\hline
+Tamanho de \texttt{Ana} & 3 & 3 \\
+Tamanho de A seguido de U+1F60A & 3 & 5 \\
+Primeiro elemento de ambos & A (índice 0) & A (índice 1) \\
+\hline
+\end{tabular}
+\end{center}
+
+Em Kotlin, \texttt{length} conta unidades de código UTF-16: a letra A ocupa uma e o emoji ocupa duas. Ao converter a mesma string com \texttt{encodeToByteArray()}, obtivemos cinco bytes em UTF-8. No GNU Smalltalk do experimento, o literal foi lido como uma \texttt{String} de elementos de oito bits. A mensagem \texttt{size} contou um byte para A e quatro para o emoji. O manual também descreve a classe \texttt{UnicodeString}, que armazena valores Unicode de 32 bits. Assim, ao extrair parte de um texto por índice, é preciso saber qual unidade a operação conta para evitar cortar a representação de um caractere.\footnote{Kotlin, \emph{Characters}: \url{https://kotlinlang.org/docs/characters.html}. GNU, \emph{Smalltalk User's Guide}, seção sobre suporte a Unicode: \url{https://www.gnu.org/software/smalltalk/manual/gst.html}.}
+
+\textbf{Mutabilidade e concatenação.} Para transformar \texttt{Ana} em \texttt{Eva}, a versão Kotlin usou \verb|nome.replaceRange(0, 2, "Ev")|. O intervalo inclui o índice 0 e termina antes do índice 2. O resultado foi uma nova string, e a variável original continuou a exibir \texttt{Ana}, conforme a imutabilidade de \texttt{String}.\footnote{Kotlin, \emph{Strings}: \url{https://kotlinlang.org/docs/strings.html}.} Em GNU Smalltalk, criamos uma cópia do literal e guardamos duas referências para essa cópia. As mensagens \verb|at: 1 put: $E| e \verb|at: 2 put: $v| alteraram o objeto. Ao consultá-lo pela segunda referência, lemos \texttt{Eva}. Por fim, concatenamos o sobrenome com \texttt{+} em Kotlin e com a mensagem binária vírgula em Smalltalk. Os dois programas imprimiram \texttt{Eva Silva}.
+
+\section*{Ponteiros e referências em Smalltalk e Kotlin}
+
+O que acontece quando atribuímos uma lista de compras a uma segunda variável? Nos dois programas, criamos uma lista contendo pão e atribuímos a coleção à variável \texttt{mesmaLista}. Ao acrescentar leite por essa segunda referência, a consulta à variável original passou a indicar dois itens. Esse compartilhamento, chamado \emph{aliasing}, permite acessar o mesmo objeto por mais de um nome.
+
+Em seguida, criamos outra lista com \texttt{toMutableList()} em Kotlin e com a mensagem \texttt{copy} em GNU Smalltalk. Antes de remover qualquer item, comparamos a identidade das listas e o seu conteúdo. Os símbolos usados para essas duas perguntas diferem entre as linguagens.\footnote{Kotlin, \emph{Equality}: \url{https://kotlinlang.org/docs/equality.html}. GNU, \emph{Smalltalk Library Reference}, classes \texttt{Object} e \texttt{OrderedCollection}: \url{https://www.gnu.org/software/smalltalk/manual-base/gst-base.pdf}.}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lccc@{}}
+\hline
+\textbf{Comparação} & \textbf{Kotlin} & \textbf{Smalltalk} & \textbf{Resultado} \\
+\hline
+Original e segunda referência: identidade & \texttt{===} & \texttt{==} & \texttt{true} \\
+Original e cópia: identidade & \texttt{===} & \texttt{==} & \texttt{false} \\
+Original e cópia: conteúdo & \texttt{==} & \texttt{=} & \texttt{true} \\
+\hline
+\end{tabular}
+\end{center}
+
+Ao remover o último item apenas da cópia, observamos um item nela e dois na original. O experimento demonstra a independência da estrutura das listas. Uma cópia superficial ainda pode compartilhar os objetos armazenados como elementos.
+
+\textbf{Consequências para segurança e confiabilidade.} Em Kotlin/JVM e no uso comum de objetos em GNU Smalltalk, a referência permite executar operações sobre a coleção sem calcular endereços nem liberar manualmente a memória do objeto. O GNU Smalltalk também oferece \texttt{CObject} para trabalhar com ponteiros na interface com C. Nesse contexto, a validade do endereço e a liberação de memória alocada em C exigem cuidados próprios.\footnote{GNU, \emph{Smalltalk User's Guide}, seção \emph{C callout}: \url{https://www.gnu.org/software/smalltalk/manual/html_node/C-callout.html}.} Para a lista de compras, o risco observado é outro: uma alteração feita por uma referência afeta todos que compartilham a coleção. Compartilhar evita o custo da cópia; criar outra lista é útil quando cada parte do programa precisa acrescentar ou remover itens de forma independente.
+
+\section*{Variáveis e constantes em Smalltalk e Kotlin}
+
+Uma turma oferece duas vagas. Durante as inscrições de Ana e Bia, a capacidade permanece fixa, a lista de inscritos cresce e o número de vagas livres diminui. O exemplo permite distinguir três operações: definir uma constante, atribuir outro valor a uma variável e modificar o objeto ao qual uma variável se refere.
+
+Em Kotlin, \verb|const val VAGAS = 2| declara, fora de \texttt{main}, uma constante inteira conhecida em tempo de compilação. Dentro de \texttt{main}, \texttt{val inscritos} recebe uma lista criada durante a execução. O compilador impede atribuir outra lista a esse nome, mas permite acrescentar uma aluna à lista com \texttt{add}. Já o contador local \texttt{var livres} admite reatribuição: depois de cada inscrição, \verb|livres -= 1| reduz seu valor.\footnote{Documentação de Kotlin, \emph{Properties}, incluindo constantes de compilação: \url{https://kotlinlang.org/docs/properties.html}.}
+
+Em GNU Smalltalk, a declaração \verb!| vagas inscritos |! introduz duas variáveis temporárias, e a atribuição usa \verb|:=|. O programa atribui 2 a \texttt{vagas} uma única vez. Manter a capacidade fixa depende, nesse caso, da implementação: a mesma variável aceitaria outra atribuição. A mensagem \texttt{add:} altera a coleção de inscritos, enquanto \verb|livres := livres - 1| associa o contador a outro inteiro.\footnote{\emph{GNU Smalltalk User's Guide}, sintaxe de atribuições e variáveis temporárias de bloco: \url{https://www.gnu.org/software/smalltalk/manual/gst.html}.}
+
+\textbf{Tempo de vida.} A lista é criada antes do laço e continua acessível após as duas inscrições. O contador \texttt{livres}, por sua vez, é local a cada execução do corpo do laço: ao entrar nele, o programa calcula as vagas a partir do tamanho atual da lista. Nos dois ambientes, a contagem passou de 2 para 1 com Ana e de 1 para 0 com Bia. Ao final, a lista continha duas alunas. Kotlin torna explícito na declaração quais vínculos podem mudar; nas temporárias de Smalltalk, o leitor acompanha as atribuições para identificar quais valores permanecem fixos.
+
+\section*{Gerenciamento de memória em Smalltalk e Kotlin}
+
+O que acontece com uma lista quando a variável que a designava passa a indicar outra? Nos dois programas, \texttt{compras} começa com uma lista contendo pão. Guardamos uma segunda referência em \texttt{listaAnterior} e atribuímos a \texttt{compras} uma nova lista contendo arroz. Em seguida, acrescentamos leite pela referência anterior. As duas execuções imprimiram:
+\begin{verbatim}
+Lista anterior: pão, leite
+Lista atual: arroz
+\end{verbatim}
+O resultado mostra que a primeira lista continuou acessível após a reatribuição. Quando todos os caminhos que permitem alcançar essa lista a partir das raízes da máquina virtual desaparecem, o espaço ocupado por ela pode ser recuperado pelo coletor de lixo. A saída demonstra a preservação do objeto enquanto ele é usado; o instante da coleta não foi medido.
+
+\textbf{Pilha e heap.} No modelo da JVM usado pelo Kotlin, cada thread tem uma pilha de chamadas. Cada chamada de método cria um quadro com variáveis locais e uma pilha de operandos. Uma variável local pode guardar a referência a uma coleção, enquanto o objeto referenciado pertence ao heap compartilhado. Ao terminar a chamada, seu quadro é descartado. Um objeto referenciado por outra parte do programa pode continuar acessível. A especificação deixa a escolha do algoritmo de coleta para a implementação da JVM.\footnote{Oracle, \emph{The Java Virtual Machine Specification}, Java SE 21, seções 2.5 e 2.6: \url{https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html}.}
+
+No GNU Smalltalk, os registros de ativação das chamadas são alocados em uma região própria, o \emph{context pool}, que permite reutilizar espaço em ordem de pilha. Para os objetos jovens, a máquina virtual usa uma área denominada \emph{NewSpace}. Nas coletas dessa área, o ambiente identifica os objetos ainda alcançáveis e pode copiá-los para outra região. Assim, o código continua a usar a lista por referência mesmo que sua localização física mude.\footnote{\emph{GNU Smalltalk User's Guide}, seção 2.9, \emph{Memory management in GNU Smalltalk}: \url{https://www.gnu.org/software/smalltalk/manual/gst.html}.}
+
+Nos dois ambientes, a coleta automática dispensa a liberação manual da lista e evita que sua memória seja reutilizada enquanto o programa ainda puder acessá-la. O custo dessa escolha é que o programador não controla o instante da recuperação. Guardar uma referência desnecessária também pode prolongar a ocupação de memória: para o coletor, um objeto alcançável continua em uso potencial.
+
 \section*{Expressões aritméticas, relacionais e lógicas em Smalltalk e Kotlin}
 
 Para comparar as três categorias de expressões, utilizamos uma regra de aprovação que exige média igual ou superior a 7 e frequência de pelo menos 75\%. A expressão aritmética calcula a média das notas 6 e 8. Em Kotlin, escrevemos \texttt{(6 + 8) / 2} com operandos inteiros. Em GNU Smalltalk, usamos \texttt{(6 + 8) // 2}. Com essas entradas, ambas produzem 7. Em seguida, a expressão relacional \texttt{media >= 7} produz um valor booleano, armazenado em \texttt{notaSuficiente}.
@@ -61,4 +195,122 @@ Para comparar as três categorias de expressões, utilizamos uma regra de aprova
 A expressão lógica combina o resultado da comparação com a frequência observada de 80\%. Em Kotlin, \texttt{notaSuficiente \&\& (80 >= 75)} usa o operador de conjunção \texttt{\&\&}. Em GNU Smalltalk, \texttt{notaSuficiente and: [80 >= 75]} envia a mensagem \texttt{and:} ao objeto booleano e passa a segunda comparação em um bloco. Nas duas construções, a condição de frequência só precisa ser avaliada quando a condição de nota é verdadeira.
 
 Na execução, os dois programas imprimiram média 7, nota suficiente \texttt{true} e aprovação \texttt{true}. A média coincidiu exatamente com o mínimo exigido, ilustrando por que a regra usa \texttt{>=} para incluir a igualdade. A diferença de projeto aparece na leitura da última expressão. Em Kotlin, o leitor reconhece a conjunção pelo símbolo \texttt{\&\&}. Em Smalltalk, a palavra \texttt{and:} nomeia a operação, e a leitura dos colchetes exige compreender o papel do bloco no envio da mensagem.
+\section*{Comandos e estruturas de controle em Smalltalk e Kotlin}
+
+Para comparar seleção, repetição e retorno antecipado, buscamos a primeira nota maior ou igual a 7 em uma sequência. Cada programa imprime a nota antes de compará-la com o limite. Assim, o registro da execução permite identificar até onde a busca avançou.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\hline
+\textbf{Estrutura} & \textbf{Kotlin} & \textbf{GNU Smalltalk} \\
+\hline
+Repetição & \verb|for (nota in notas)| & \verb!notas do: [:nota | ...]! \\
+Seleção & \verb|if (nota >= 7)| & \verb|(nota >= 7) ifTrue: [...]| \\
+Retorno antecipado & \texttt{return} na função & \verb|^| dentro do bloco \\
+\hline
+\end{tabular}
+\end{center}
+
+Em Kotlin, o \texttt{for} percorre as notas, o \texttt{if} avalia a condição e o \texttt{return} encerra a função de busca.\footnote{Documentação de Kotlin: \url{https://kotlinlang.org/docs/control-flow.html} e \url{https://kotlinlang.org/docs/returns.html}.} Em GNU Smalltalk, a coleção recebe a mensagem \texttt{do:} e avalia um bloco para cada nota. O booleano produzido pela comparação recebe a mensagem \texttt{ifTrue:}. Quando a condição é satisfeita, o retorno indicado por \verb|^| encerra o método que contém o bloco. Essa composição usa o mesmo mecanismo de mensagens e blocos para percorrer os dados e tomar a decisão; para acompanhar o fluxo, o leitor precisa reconhecer que o retorno alcança o método externo.\footnote{\emph{GNU Smalltalk User's Guide}, capítulo 6, exemplos sobre condições, iteração e retorno em blocos: \url{https://www.gnu.org/software/smalltalk/manual/gst.html}.}
+
+Para a sequência 5, 7 e 9, as duas versões imprimiram somente 5 e 7 como notas examinadas e devolveram 7. Isso evidencia tanto a inclusão do valor-limite quanto a saída antecipada: a nota 9 sequer foi visitada. Para a sequência 4 e 6, ambas examinaram as duas notas e devolveram a mensagem \texttt{Nenhuma nota aprovada} após o fim da repetição.
+\section*{Expressões e comandos: quais construções produzem valores?}
+
+Ao registrar uma nota, podemos perguntar se uma operação apenas altera o estado do programa ou se seu resultado também pode alimentar outro cálculo. Para investigar essa diferença, partimos da nota 6, acrescentamos um ponto, classificamos a nota registrada e calculamos separadamente uma pontuação com bônus.
+
+\textbf{Atribuição.} Em GNU Smalltalk, \verb|registrada := (nota := nota + 1)| atualizou \texttt{nota} e atribuiu a \texttt{registrada} o valor 7 produzido pela atribuição interna. Em Kotlin, tentamos compilar \verb|val registrada = (nota = nota + 1)|. O compilador rejeitou a linha com a mensagem \emph{only expressions are allowed in this context}. Na versão executável, primeiro atualizamos \texttt{nota} e depois lemos seu valor para inicializar \texttt{registrada}. A regra de Kotlin torna a mudança de estado visível em uma instrução própria. A regra de Smalltalk permite reaproveitar o valor atribuído na mesma expressão, embora seja preciso acompanhar as duas escritas ao ler a linha.\footnote{Especificação de Kotlin, seção \emph{Assignments}: \url{https://kotlinlang.org/spec/statements.html}. GNU, \emph{Smalltalk User's Guide}: \url{https://www.gnu.org/software/smalltalk/manual/gst.html}.}
+
+\textbf{Condicional.} Em Kotlin, o resultado de \verb|if (registrada >= 7) "aprovada" else "em recuperação"| inicializa a variável \texttt{situacao}. Em Smalltalk, a mensagem \texttt{ifTrue:ifFalse:} devolve o valor do bloco escolhido. Nas duas execuções, a condição selecionou o texto \texttt{aprovada}, que foi armazenado e impresso. O mesmo mecanismo que no tópico anterior decidia se a busca deveria terminar agora escolhe um valor para uso posterior.
+
+\textbf{Bloco.} Para calcular a pontuação com bônus, declaramos um bônus local de 2 e deixamos a soma como última expressão. Em Kotlin, \texttt{run} executa a lambda e devolve seu resultado. Em Smalltalk, enviamos \texttt{value} ao bloco para executá-lo e obter o valor de sua última expressão.\footnote{Documentação de Kotlin, \emph{Scope functions}, função \texttt{run}: \url{https://kotlinlang.org/docs/scope-functions.html}.} Ambos os programas imprimiram 9 como pontuação com bônus. Nesse caso, as duas linguagens permitem nomear um valor intermediário dentro do bloco e aproveitar o resultado fora dele.
+\section*{Subprogramas em Smalltalk e Kotlin}
+
+Extraímos a regra de aprovação para um subprograma que recebe uma nota e devolve a situação da aluna. O código que faz a chamada usa o texto devolvido para montar a mensagem exibida. Com essa divisão, a mesma regra pode alimentar tanto a saída no terminal quanto, por exemplo, um boletim. Uma mudança na nota mínima exige alterar uma única definição.
+
+Em Kotlin, \verb|fun situacao(nota: Int): String| declara uma função no nível do arquivo. A chamada \verb|situacao(nota)| dispensa um receptor explícito. A assinatura permite ao compilador verificar o tipo do argumento e o do resultado, que a função entrega com \texttt{return}. Já \texttt{main} é usada pelo efeito de imprimir os resultados: seu tipo de retorno é \texttt{Unit}. Essas duas funções ilustram como a mesma linguagem expressa tanto um cálculo quanto uma rotina executada por seus efeitos.\footnote{Documentação de Kotlin, \emph{Functions}: \url{https://kotlinlang.org/docs/functions.html}.}
+
+Em GNU Smalltalk, definimos \verb|Avaliacao class >> situacao: nota| como método de classe. Na chamada \verb|Avaliacao situacao: nota|, o receptor é a própria classe \texttt{Avaliacao}, e \texttt{situacao:} é o seletor da mensagem. O método usa \verb|^| para devolver o texto ao chamador. A assinatura deixa o tipo de \texttt{nota} em aberto; a operação depende de o argumento responder à comparação com 7. Esse mecanismo permite usar outros objetos com comportamento compatível, mas a assinatura oferece ao leitor menos informação sobre os valores aceitos.\footnote{\emph{GNU Smalltalk User's Guide}, capítulo 6, tutorial sobre classes, métodos e mensagens: \url{https://www.gnu.org/software/smalltalk/manual/gst.html}.}
+
+Nas duas execuções, as chamadas com 6 e 7 produziram, respectivamente, \texttt{em recuperação} e \texttt{aprovada}. O chamador reutilizou a mesma definição nos dois casos e imprimiu o valor devolvido junto à nota original.
+\section*{Parâmetros}
+
+No boletim, a decisão de aprovação depende de dois parâmetros formais: a nota e o mínimo exigido. Os argumentos são os valores fornecidos em uma chamada concreta. Em Kotlin, \verb|aprovada(6)| associa 6 ao primeiro parâmetro por posição e usa o mínimo padrão 7. A chamada \verb|aprovada(minimo = 5, nota = 6)| usa nomes e pode inverter a ordem de escrita. Os resultados foram, respectivamente, \texttt{false} e \texttt{true}.\footnote{Kotlin, \emph{Functions}, seções sobre argumentos nomeados e valores padrão: \url{https://kotlinlang.org/docs/functions.html}.}
+
+Em Smalltalk, \verb|Escola aprovada: 6 minimo: 5| também deixa explícito o significado dos argumentos, mas as palavras-chave compõem, em ordem, o seletor \texttt{aprovada:minimo:}. Trocá-las de posição designaria outra mensagem. Para oferecer o padrão 7, definimos um segundo método, \texttt{aprovada:}, que delega ao primeiro. A solução torna as duas formas de chamada explícitas ao custo de manter um método adicional.\footnote{GNU, \emph{Smalltalk User's Guide}, gramática de mensagens e tutorial: \url{https://www.gnu.org/software/smalltalk/manual/gst.html}.}
+
+\section*{Passagem de parâmetros}
+
+O argumento de \texttt{registrar} funciona como entrada. Nos dois programas, a expressão que produz a nota é avaliada antes de o registro utilizá-la. Em Kotlin, chamamos \verb|boletim.registrar(lerNota())|. Em Smalltalk, enviamos \verb|boletim registrar: lerNota value|: a mensagem \texttt{value} executa o bloco e fornece o argumento. Ambos imprimiram primeiro \texttt{Calculando argumento} e depois \texttt{Registradas: 1}. Passar o próprio bloco como objeto permitiria ao receptor escolher o momento da avaliação.
+
+Em Kotlin, os argumentos são passados por valor; para um objeto, esse valor é uma referência. Em Smalltalk, o parâmetro também designa o objeto fornecido pelo chamador. Assim, um método pode modificar um objeto mutável compartilhado, como mostra a lista de compras do tópico 11. O parâmetro não dá acesso à variável do chamador para substituir seu vínculo. No boletim, o efeito persistente ocorre no receptor: uma mensagem posterior ao mesmo boletim observa a nota registrada.
+
+\section*{Funções como valores}
+
+Concedemos dois pontos de bônus a cada nota. Em Kotlin, \verb|val ajustar = { nota: Int -> nota + bonus }| guarda uma função anônima que passamos a \texttt{map}. Em Smalltalk, \verb!ajustar := [:nota | nota + bonus]! guarda um bloco que passamos a \texttt{collect:}. Nos dois casos, a operação captura a variável externa \texttt{bonus}; esse acesso ao ambiente de definição caracteriza uma clausura. As coleções com 5 e 7 produziram 7 e 9. A regra do bônus pode mudar sem reescrever o percurso da coleção. Para compreender o cálculo, o leitor precisa conhecer tanto o parâmetro quanto o valor capturado.\footnote{Kotlin, \emph{Higher-order functions and lambdas}: \url{https://kotlinlang.org/docs/lambdas.html}. GNU, \emph{Smalltalk User's Guide}, tutorial sobre blocos.}
+
+\section*{Abstração}
+
+A aprovação ilustra a abstração de processo: o cliente pede uma decisão e usa o booleano devolvido sem repetir a comparação com o mínimo. O boletim ilustra a abstração de dados: o cliente registra uma nota e consulta a quantidade sem percorrer a coleção interna. Em Kotlin, a regra pode ser uma função no nível do pacote; em Smalltalk, a decisão é solicitada por mensagem ao objeto \texttt{Escola}. Em ambas as versões, alterar o cálculo em uma definição preserva as chamadas que dependem do mesmo contrato.
+
+\section*{Tipos abstratos de dados}
+
+Definimos o boletim pelo comportamento: ele começa vazio, aceita notas inteiras de 0 a 10 e informa quantas foram registradas. Um registro válido aumenta a quantidade em um; um inválido sinaliza um erro e preserva a contagem. A classe Kotlin usa uma lista mutável e a classe Smalltalk usa uma \texttt{OrderedCollection}. A representação pode mudar desde que essas operações continuem a respeitar o contrato.
+
+Em Kotlin, o parâmetro \texttt{Int} restringe o tipo e \texttt{require} verifica a faixa. Em Smalltalk, o método verifica se a nota é um inteiro e se está no intervalo antes de enviar \texttt{add:}. Em ambos, registrar 6 levou a contagem a 1; tentar registrar 11 deixou a contagem em 1. A ordem entre validar e inserir é o que preserva a invariante na execução observada.
+
+\section*{Encapsulamento}
+
+Em Kotlin, \verb|private val notas| restringe o acesso à propriedade ao interior da classe e fixa a referência à lista. O boletim continua podendo alterar seu conteúdo. Se expusesse a própria lista mutável, o cliente poderia inserir elementos sem passar pela validação. Por isso, a consulta pública devolve apenas uma quantidade.\footnote{Kotlin, \emph{Visibility modifiers}: \url{https://kotlinlang.org/docs/visibility-modifiers.html}.}
+
+Em GNU Smalltalk, \verb!| notas |! declara a variável de instância. Um cliente comum interage com o boletim pelas mensagens \texttt{registrar:} e \texttt{quantidade}; declarar um campo não cria automaticamente um método que devolva a coleção. O compilador Kotlin expressa esse limite com um modificador de visibilidade. Em Smalltalk, o limite depende do protocolo que a classe oferece, incluindo o cuidado de não fornecer um acesso que contorne suas regras.
+
+\section*{Modularização}
+
+O cliente Kotlin importa os nomes da biblioteca declarada em \texttt{package escola}. O pacote agrupa declarações relacionadas e permite qualificar nomes para evitar colisões; o limite de um pacote pode diferir do limite de uma unidade compilada. Em GNU Smalltalk, reunimos as definições em \texttt{Boletim.st} e mantivemos o cliente em \texttt{Exemplo.st}. Carregar um arquivo separado organiza o código, mas suas classes continuam no espaço de nomes padrão. Para isolar nomes entre bibliotecas, GNU Smalltalk também oferece \emph{namespaces}. A distinção importa quando duas equipes escolhem o mesmo nome de classe.\footnote{Kotlin, \emph{Packages and imports}: \url{https://kotlinlang.org/docs/packages.html}. GNU, \emph{Smalltalk User's Guide}, seção sobre \emph{Namespaces}.}
+
+\section*{Compilação separada}
+
+Em Kotlin/JVM, compilamos primeiro \texttt{Boletim.kt} em \texttt{escola.jar}. Uma segunda chamada ao compilador recebeu apenas o fonte do cliente e o JAR da biblioteca no caminho de classes. Na execução, a JVM recebeu os dois JARs. Esse procedimento verifica que o cliente pode ser compilado a partir do artefato da biblioteca e exige que uma versão compatível esteja disponível ao executar.\footnote{Kotlin, \emph{Kotlin command-line compiler}: \url{https://kotlinlang.org/docs/command-line.html}.}
+
+Em GNU Smalltalk, \verb|FileStream fileIn: 'Boletim.st'| carrega as definições e compila seus métodos no ambiente em execução. O cliente envia as mensagens depois desse carregamento. O resultado observado demonstra composição de unidades de fonte em uma imagem ativa. Neste experimento, somente a versão Kotlin produziu um artefato de biblioteca separado para distribuir ao cliente.
+
+\section*{Polimorfismo}
+
+Aplicamos duas regras à mesma nota 6. No Kotlin, os objetos \texttt{Regular} e \texttt{Recuperacao} implementam a interface \texttt{Regra}. O laço chama \verb|regra.aceita(6)| por meio do tipo comum, e a implementação executada depende do objeto. Esse é um caso de polimorfismo por subtipagem: o compilador pode verificar que as duas classes oferecem a operação antes de executar o cliente.
+
+No Smalltalk, enviamos \verb|regra aceita: 6| a cada objeto. As duas classes implementam o seletor sem declarar uma interface comum à aplicação. Essa forma de polimorfismo permite incluir outra regra que entenda a mensagem; um objeto incompatível só revelaria a ausência do método ao recebê-la. Em ambos os programas, a regra regular devolveu \texttt{false} e a de recuperação, \texttt{true}. A chamada permaneceu idêntica ao trocar o receptor dentro de cada linguagem.
+
+\section*{Programação genérica}
+
+Em Kotlin, a assinatura \verb|fun <T> primeiro(itens: List<T>): T| expressa uma relação entre entrada e saída. Para uma lista de inteiros, o compilador determina que o resultado é inteiro; para uma lista de nomes, determina que é texto. A mesma função recuperou 7 e Ana. O parâmetro de tipo permite essa reutilização preservando a informação de tipo para a próxima chamada.\footnote{Kotlin, \emph{Generics}: \url{https://kotlinlang.org/docs/generics.html}.}
+
+Em Smalltalk, \verb|Escola primeiro: itens| envia \texttt{first} ao argumento. O mesmo método obteve 7 e Ana de dois vetores. O mecanismo equivalente de reutilização é o envio dinâmico de mensagens: basta que a coleção aceite \texttt{first}. A assinatura não expressa a relação estática entre o tipo dos elementos e o do resultado. Nos dois exemplos, a operação pressupõe uma coleção com pelo menos um elemento.
+
+\section*{Sobrecarga}
+
+O Kotlin permite declarar \verb|rotulo(nota: Int)| e \verb|rotulo(nome: String)| com o mesmo nome. As chamadas que receberam os resultados de \texttt{primeiro} escolheram a assinatura a partir do tipo estático do argumento e imprimiram \texttt{Nota 7} e \texttt{Aluna Ana}. Isso difere do despacho da regra de aprovação, que escolhe a implementação pelo receptor em tempo de execução. Kotlin também admite sobrecarga de operadores por convenções como o método \texttt{plus} para o operador \texttt{+}.\footnote{Kotlin, \emph{Overload resolution}: \url{https://kotlinlang.org/spec/overload-resolution.html}; \emph{Operator overloading}: \url{https://kotlinlang.org/docs/operator-overloading.html}.}
+
+Em Smalltalk, a busca do método parte da classe do receptor e do seletor, sem escolher entre assinaturas pelos tipos dos argumentos. Para explicitar as duas intenções no mesmo receptor, usamos \texttt{rotuloNota:} e \texttt{rotuloNome:}. Os resultados impressos foram os mesmos. Operadores binários como \texttt{+} também são seletores: classes distintas podem responder de maneiras diferentes à mesma mensagem.
+
+\section*{Tratamento de exceções}
+
+Depois de aceitar 6, o boletim recebeu 11. Em Kotlin, a condição de \texttt{require} falhou e produziu uma \texttt{IllegalArgumentException}, tratada pelo cliente com \texttt{try}/\texttt{catch}. Em Smalltalk, o método sinalizou um erro com \texttt{self error:}. O cliente executou a operação em um bloco protegido por \texttt{on: Error do:} e leu a mensagem da exceção no tratador. A escolha de \texttt{Error} cobre uma família mais ampla de falhas; um tratador específico seria útil se o cliente precisasse distinguir diferentes motivos de rejeição.\footnote{Kotlin, \emph{Exceptions}: \url{https://kotlinlang.org/docs/exceptions.html}. GNU, \emph{Smalltalk User's Guide}, seção \emph{Exception handling}.}
+
+Nas duas execuções, o cliente imprimiu \texttt{Nota fora de 0 a 10} e prosseguiu até consultar o boletim, que ainda continha uma única nota. A exceção transferiu o controle ao tratador; a preservação do estado decorreu de verificar a nota antes de modificar a coleção.
+\section*{Síntese histórica das decisões de projeto}
+
+\textbf{Como experimentar uma regra nova?} A proposta de computação pessoal do PARC valorizava a possibilidade de acrescentar comportamento a um modelo e experimentá-lo. No boletim Smalltalk, bastou que dois objetos entendessem \texttt{aceita:} para que o cliente os usasse do mesmo modo. A regra regular recusou a nota 6 e a de recuperação a aceitou. Kotlin preservou essa escolha dinâmica e exigiu, no nosso desenho, que as duas classes declarassem a interface \texttt{Regra}. Para explorar uma regra provisória, a convenção por mensagem reduz o trabalho inicial. Para coordenar mudanças entre equipes, a interface registra o contrato que o compilador pode verificar.
+
+\textbf{Como incorporar uma alteração a um sistema existente?} Em GNU Smalltalk, carregamos novos métodos no ambiente que executaria o cliente. Essa organização favorece a experimentação, mas a reprodução exige conhecer a imagem e as definições carregadas. Na JVM, a biblioteca do boletim pôde ser compilada antes do cliente. O artefato separado facilita distribuir uma versão da biblioteca e obriga quem a consome a manter versões compatíveis. Essa distinção ajuda a entender a prioridade da JetBrains: uma linguagem destinada a entrar gradualmente em produtos Java precisava participar do processo de compilação e distribuição que esses produtos já utilizavam.
+
+\textbf{Quem decide como representar um resultado maior?} O experimento com inteiros revelou uma diferença que a oposição entre tipagem estática e dinâmica, sozinha, não prevê. GNU Smalltalk preservou a soma ao passar de \texttt{SmallInteger} para \texttt{LargePositiveInteger}. Em Kotlin/JVM, somar 1 ao máximo de \texttt{Int} produziu o mínimo desse tipo. Um inteiro de largura fixa oferece uma faixa conhecida e facilita trabalhar com APIs que exigem 32 bits; para um contador que pode crescer além dessa faixa, o programador deve escolher outra representação. A promoção automática observada em Smalltalk é conveniente quando a exatidão do cálculo importa mais que fixar previamente sua largura. Esse é um benefício concreto de uma decisão presente na linguagem histórica.
+
+\section*{Conclusão comparativa}
+
+Smalltalk ainda oferece uma ideia valiosa para o desenvolvimento de sistemas que mudam com frequência: definir um objeto pelas mensagens às quais ele responde. No exemplo do boletim, isso permitiu experimentar duas políticas de aprovação com o mesmo cliente. Kotlin trata de outra maneira a necessidade de manter essas políticas coerentes em uma base compartilhada: a interface explicita quais operações uma nova regra deve oferecer, e o compilador pode verificar sua implementação. A interoperabilidade com Java também responde a uma necessidade particular de sua origem, a de evoluir sistemas já implantados por etapas.
+
+Os resultados delimitam o alcance de cada garantia. O compilador Kotlin rejeitou uma atribuição usada onde se exigia uma expressão, mas aceitou a soma de inteiros que transbordou. GNU Smalltalk manteve o resultado matemático da soma, mas o boletim precisou verificar em execução se a nota recebida era um inteiro válido. Nas duas linguagens, o que preservou a quantidade de registros após a tentativa de inserir 11 foi validar a nota antes de alterar a coleção.
+
+Se projetássemos hoje uma linguagem para sistemas acadêmicos, preservaríamos de Smalltalk a possibilidade de experimentar regras em um ambiente interativo e inspecionar o comportamento dos objetos. De Kotlin, preservaríamos a inferência local de tipos, as interfaces verificáveis entre módulos e a integração com bibliotecas existentes. Uma professora poderia explorar uma nova regra de recuperação com poucos passos; antes de publicá-la, a equipe técnica teria como verificar seu contrato com o boletim. A decisão sobre aceitar notas de 0 a 10 continuaria explícita no domínio, acompanhada de exemplos nos valores de fronteira.
 \end{document}
