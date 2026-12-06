@@ -8,9 +8,10 @@ Como cada linguagem é implementada (compilação, interpretação, bytecode, JI
 
 ## 1. Linguagem vs. implementação e como o GNU Smalltalk implementa
 
-**Linguagem e implementação.** A definição de uma linguagem especifica sintaxe, semântica e regras do modelo,
-enquanto uma implementação concretiza a execução desse modelo em um ambiente específico — podendo variar de
-versão para versão ou de runtime para runtime.
+**Linguagem e implementação.** A definição de uma linguagem especifica sintaxe, semântica e regras do seu
+modelo (por exemplo, o modelo de objetos e envio de mensagens do Smalltalk [Kay93] ou a especificação do
+Kotlin [KSpec]), enquanto uma implementação concretiza a execução desse modelo em um ambiente específico —
+podendo haver múltiplas implementações ou alvos para a mesma linguagem [JB17; KSpec].
 
 **Estratégia do GNU Smalltalk.** O GNU Smalltalk adota uma arquitetura de máquina virtual e imagem: o código
 em Smalltalk é compilado para um formato intermediário/bytecode executado por uma máquina virtual, com
@@ -32,10 +33,10 @@ execução da JVM [JB17; KSpec].
 ## 3. Diferenças
 | Aspecto                   | GNU Smalltalk (3.2.5)                               | Kotlin 2.4.21 (JVM)                                 |
 |---                        |---                                                  |---                                                  |
-| Papel da implementação    | Executa o modelo Smalltalk via VM e imagem          | Compila para bytecode JVM executado na máquina virtual |
-| Estratégia de execução    | Compilação para representação de VM + execução na VM | Compilação estática para bytecode + execução na JVM (JIT) |
-| Relação com o sistema     | Modelo de objetos e imagem; uso em scripts/CLI [Fedora13] | Artefatos JVM (`.class`/`.jar`) integrados ao ecossistema |
-| Outras implementações     | Outras implementações Smalltalk existem (ex.: Pharo) | Outros alvos existem (ex.: Kotlin/JS, Kotlin/Native) [JB17] |
+| Papel da implementação    | Executa o modelo Smalltalk via VM e imagem [GNU-Guia; Fedora13] | Compila para bytecode JVM executado na máquina virtual [KSpec; KRel] |
+| Estratégia de execução    | Compilação para representação de VM + execução na VM [GNU-Guia] | Compilação estática para bytecode + execução na JVM (JIT) [KSpec] |
+| Relação com o sistema     | Modelo de objetos e imagem; uso em scripts/CLI [Kay93; Fedora13] | Artefatos JVM (`.class`/`.jar`) integrados ao ecossistema [JB11; KSpec] |
+| Outras implementações     | Outras implementações Smalltalk existem (ex.: Pharo) [Kay93] | Outros alvos existem (ex.: Kotlin/JS, Kotlin/Native) [JB17; KSpec] |
 
 ## 4. Decisões de projeto que explicam as diferenças
 - **Smalltalk:** manter o modelo de objetos e envio de mensagens como base de execução, viabilizado por uma VM e
@@ -49,11 +50,11 @@ os testes executados no ambiente do trabalho.
 
 **GNU Smalltalk (3.2.5)**
 - *Decisão:* execução baseada em VM e imagem/ambiente próprio com suporte a scripts [GNU-Guia; Fedora13].
-- *Vantagem:* integração direta com o modelo de objetos e possibilidade de executar scripts/rotinas sem depender
-  de um fluxo pesado de build externo (*leitura do grupo*).
+- *Vantagem:* integração direta com o modelo de objetos e possibilidade de executar scripts/rotinas em linha de
+  comando sem depender de um fluxo pesado de build externo [GNU-Guia; Fedora13] (*leitura do grupo*).
 - *Desvantagem:* *a verificar no experimento* (por exemplo, sobrecarga de execução em relação a código nativo ou
   compilado estaticamente, e particularidades de instalação/uso da versão 3.2.5).
-- *Trade-off:* flexibilidade e integração ao modelo dinâmico da VM × desempenho bruto e portabilidade de binário nativo.
+- *Trade-off:* flexibilidade e integração ao modelo dinâmico da VM × desempenho bruto e portabilidade de binário nativo [Kay93; GNU-Guia; Fedora13].
 
 **Kotlin 2.4.21 (JVM)**
 - *Decisão:* compilação via `kotlinc` para bytecode da JVM, delegando execução e otimizações dinâmicas ao runtime
@@ -62,11 +63,11 @@ os testes executados no ambiente do trabalho.
   de gerar o bytecode [JB11; KSpec].
 - *Desvantagem:* *a verificar no experimento* (por exemplo, dependência do runtime/JVM e tempo de partida/aquecimento
   do JIT).
-- *Trade-off:* alcance de ecossistema e otimizações da JVM × dependência de máquina virtual e custo de runtime.
+- *Trade-off:* alcance de ecossistema e otimizações da JVM × dependência de máquina virtual e custo de runtime [JB11; KSpec].
 
 ## Experimento
 - **Arquivos e comandos:** *preencher aqui os caminhos dos arquivos em `linguagem-historica/` e `linguagem-contemporanea/`, os comandos exatos usados no `testar.sh` (incluindo `gst --version`, `kotlinc -version` e `java -version`) e a saída observada.*
-- **Dependência de versão/implementação:** resultados válidos para GNU Smalltalk 3.2.5 e Kotlin 2.4.21 na JVM.
+- **Dependência de versão/implementação:** resultados válidos para GNU Smalltalk 3.2.5 e Kotlin 2.4.21 na JVM [Fedora13; KRel].
 
 ## Pontos em que a solução histórica ainda se destaca
 - A separação nítida entre o modelo conceitual da linguagem e a máquina virtual que o executa, permitindo
