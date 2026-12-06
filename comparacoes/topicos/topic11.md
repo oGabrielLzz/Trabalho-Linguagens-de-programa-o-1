@@ -56,7 +56,7 @@ Null safety estático vs. nil dinâmico: O sistema de tipos anuláveis do Kotlin
 
 ## Experimento
 Arquivos: linguagem-contemporanea\memoria\Exemplo.kt e linguagem-historica\memoria\Exemplo.st
-Comando apar rodar: docker compose run --rm -T kotlin memoria e docker compose run --rm -T smalltalk memoria
+Comando para rodar: docker compose run --rm -T kotlin memoria e docker compose run --rm -T smalltalk memoria
 
 Saídas:
 KOTLIN
