@@ -1,12 +1,12 @@
 # 11 - Ponteiros e referências
 
 ## Pergunta que o tópico responde
-Como ambas linguagens lidam com referências a objetos e valores nulos? Quais consequências para a seguraança e confiabilidade?
+Como ambas linguagens lidam com referências a objetos e valores nulos? Quais consequências para a segurança e confiabilidade?
 
-## Como Smalltalk (Pharo X.Y) trata
-Em GNU Smalltalk, não existem ponteiros explícitos nem aritmética de ponteiros. Logo, toda variável armazena a referência a um objeto alocado na heap. O trecho "filaA := filaB" gera aliasing, o que é confirmado nos resultados, onde a inserção de elemento em B aumenta o tamanho de A. Com a cópia é criado um objeto independente, embora o conteúdo seja equivalente.
+## Como Smalltalk trata
+Em GNU Smalltalk, não existem ponteiros explícitos nem aritmética de ponteiros. Logo, toda variável armazena a referência a um objeto alocado na heap. O trecho "filaB := filaA" gera aliasing, o que é confirmado nos resultados, onde a inserção de elemento em B aumenta o tamanho de A. Com a cópia é criado um objeto independente, embora o conteúdo seja equivalente.
 
-Para a ausência de valor, Smalltalk utiliza "nil", que é um objeto comum, instância da classe. Nos resultados "itemAusente size" resulta em 0, considerando que UndefinedObject implementa o método size no GNU Smalltalk.
+Para a ausência de valor, Smalltalk utiliza "nil", que é um objeto comum, instância da classe UndefinedObject. Nos resultados "itemAusente size" resulta em 0, considerando que UndefinedObject implementa o método size no GNU Smalltalk.
 
 Trecho de código:
 ('Mesmo objeto? ', (filaA == filaB) printString) displayNl.
@@ -19,7 +19,7 @@ copiaFila := filaA copy. "Novo objeto"
 ('Copia e o mesmo objeto? ', (filaA == copiaFila) printString) displayNl.
 ('Copia tem mesmo conteudo? ', (filaA = copiaFila) printString) displayNl.
 
-## Como Kotlin (versão X.Y, JVM) trata
+## Como Kotlin trata
 Kotlin também não expõe ponteiros ou aritmética de ponteiros ao programador, e trabalha com referências gerenciadas a objetos na heap. O trecho "val filaB = filaA" utiliza aliasing assim como Smalltalk, fazendo referência a objetos diferentes caso seja feita uma cópia e ainda se mantendo equivalente.
 
 Kotlin incorpora null safety no sistema de tipos estáticos, onde referências  que podem ser ausentes precisam ser declaradas como anuláveis (String?). Caso seja utilizado o operador !!, a veificação estática é contornada e uma NullPointerException ocorre em tempo de execução.
@@ -41,12 +41,13 @@ println("Tamanho copiaFila: ${copiaFila.size} | filaA: ${filaA.size}")
 ## Diferenças
 
 | Aspecto | GNU Smalltalk | Kotlin (JVM) |
+| :--- | :--- | :--- |
 | Ponteiros explícitos | Inexistentes na linguagem | Inexistentes na JVM |
 | Ausência de valor | Objeto nil (UndefinedObject) | Tipo anulável (T?) e não nulo (T) |
 
 
 ## Decisões de projeto que explicam as diferenças
-Smalltalk foi projetada sob o princío onde "tudo é objeto" e tipagem dinâmica para maximizar simplicidade conceitual e flexibilidade interativa, por isso nil é objeto como qualquer outro. Já Kotlin foi projetada para modernizar o desenvolvimento na JVM, priorizando eliminar erros de referência nula em tempo de compilação sem abrir mão da interoperabilidade com com código Java.
+Smalltalk foi projetada sob o princípio onde "tudo é objeto" e tipagem dinâmica para maximizar simplicidade conceitual e flexibilidade interativa, por isso nil é objeto como qualquer outro. Já Kotlin foi projetada para modernizar o desenvolvimento na JVM, priorizando eliminar erros de referência nula em tempo de compilação sem abrir mão da interoperabilidade com código Java.
 
 ## Consequências e trade-offs
 Referências implícitas sem aritmética de ponteiros: Ao substituir ponteiros explícitos por referências gerenciadas, as linguagens eliminam acessos inválidos diretos à memória, o que aumenta o ganho em confiabilidade e segurança, mas exigem atenção ao aliasing em objetos mutáveis, onde alterações por uma referência afetam outras variáveis que apontam para o mesmo objeto.
