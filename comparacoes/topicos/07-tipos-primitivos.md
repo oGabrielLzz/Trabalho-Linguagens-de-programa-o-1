@@ -10,7 +10,7 @@ De acordo com o que vimos nas aulas, o slide define **tipo** como um "conjunto d
 
 ## Como Smalltalk (GNU Smalltalk 3.2.5) trata
 
-Em Smalltalk, as variáveis são automaticamente inicializadas com uma instância da classe `UndefinedObject`. Isso significa que, o Smalltalk não distingue, para o programador, valores primitivos de objetos. Um inteiro é um objeto que recebe mensagens: `9 + 7` envia a mensagem `+` ao objeto 9 com o argumento 7, visto que, de acordo com o  GNU Smalltalk library reference, "a matemática não é um caso especial". O Smalltalk-80 oferece inteiros (SmallInteger, LargePositiveInteger e LargeNegativeInteger), frações (Fraction), reais (Float), booleanos e caracteres (Character). O GNU Smalltalk divide Float em três precisões, FloatE, FloatD e FloatQ, e usa FloatD para os literais reais. Os valores true e false são objetos das classes True e False, como o teste confirmou.
+Em Smalltalk, as variáveis são automaticamente inicializadas com uma instância da classe `UndefinedObject`. Isso significa que, o Smalltalk não distingue, para o programador, valores primitivos de objetos. Um inteiro é um objeto que recebe mensagens: `9 + 7` envia a mensagem `+` ao objeto 9 com o argumento 7, visto que, de acordo com o  GNU Smalltalk library reference, "a matemática não é um caso especial". O Smalltalk-80 oferece inteiros (SmallInteger, LargePositiveInteger e LargeNegativeInteger), frações (Fraction), reais (Float), booleanos e caracteres (Character). O GNU Smalltalk divide Float em três precisões, FloatE, FloatD e FloatQ, e usa FloatD para os literais reais. Os valores true e false são objetos das classes True e False, como o experimento confirmou.
 
 ```smalltalk
 soma := 7 + 8.
@@ -88,26 +88,95 @@ fun plus(other: Int): Int: Argument type mismatch: actual type is 'String', but 
 
 ## Decisões de projeto que explicam as diferenças
 
-- **Uniformidade do modelo de objetos (Smalltalk).** O Smalltalk-80 foi concebido para que tudo fosse objeto, e toda computação fosse envio de mensagem. Números não poderiam ser exceção. A aritmética é escrita na própria linguagem, na hierarquia `Number`, e por isso pode devolver uma `Fraction` quando o resultado exato não é inteiro. Isso favorece a ortogonalidade, já que as mesmas regras de mensagem valem para números, textos e objetos do usuário.
-- **Tipagem estática e compatibilidade com a JVM (Kotlin).** Kotlin foi projetada para conviver com bases Java existentes e para ter compilação rápida. Os tipos `Int` e `Double` mapeiam diretamente para `int` e `double` da JVM, de representação conhecida e operações baratas. A ausência de conversão implícita é justificada pela própria documentação: evitar "perda silenciosa de dados e comportamento inesperado".
+- **Smalltalk:** O Smalltalk-80 foi concebido para que tudo fosse objeto, e toda computação fosse envio de mensagem. Números não poderiam ser exceção. A aritmética é escrita na própria linguagem, na hierarquia `Number`, e por isso pode devolver uma `Fraction` quando o resultado exato não é inteiro. Isso favorece a ortogonalidade, já que as mesmas regras de mensagem valem para números, textos e objetos do usuário.
+- **Kotlin:** Kotlin foi projetada para conviver com bases Java existentes e para ter compilação rápida. Os tipos `Int` e `Double` mapeiam diretamente para `int` e `double` da JVM, de representação conhecida e operações baratas. A ausência de conversão implícita é justificada pela própria documentação: evitar "perda silenciosa de dados e comportamento inesperado".
 
 ## Consequências e trade-offs
 
-| Propriedade | Smalltalk | Kotlin |
-|---|---|---|
-| **Confiabilidade** | Divisão exata evita o erro clássico de `7/2 = 3` sem aviso, e a fração preserva igualdades (`1/10 + 2/10 = 3/10`). Em compensação, `3 + 'a'` só falha quando a linha é executada. | O compilador rejeita `3 + "a"` e a atribuição `Double ← Int` antes da execução. Em compensação, `soma / 2` descarta a fração sem aviso. |
-| **Legibilidade** | `/` e `//` deixam explícito qual divisão se quer. O leitor precisa saber, porém, que `/` pode devolver uma `Fraction`. | O tipo visível ou inferido indica a faixa e as operações. O resultado de `/` depende do tipo dos operandos, o que exige atenção. |
-| **Redigibilidade** | Não é preciso escolher tipo nem converter: a coerção é automática. | É preciso escolher entre `Int`, `Long`, `Double` e converter explicitamente quando os tipos não coincidem. |
-| **Eficiência** | Cada operação é um envio de mensagem. O GNU Smalltalk otimiza `SmallInteger` codificando o valor no próprio ponteiro do objeto [GST-GUIDE, seção 5.7], mas `Fraction` e coerções têm custo de objetos. | Na JVM, `Int` e `Double` não anuláveis usam instruções primitivas, sem alocação. |
-| **Ortogonalidade** | Alta: números seguem as mesmas regras de qualquer objeto. Um programador pode criar novas classes numéricas que participam da coerção (o tutorial define `Complex` [GST-GUIDE, seção 6.9.3]). | Menor: `Int` e `Int?` têm representações diferentes na JVM (a comparação por identidade `===` de `Int?` depende do cache de -128 a 127 [KT-NUM]). |
+### Comparação A: divisão exata (frações) × divisão inteira de tamanho fixo
 
-**Situação em que a escolha histórica é melhor:** cálculos de média, proporção ou nota em que o resultado exato importa. `Fraction` dá o valor exato sem que o programador precise escolher um tipo decimal. Em Kotlin, seria preciso recorrer a `BigDecimal` ou a uma classe racional própria.
+**Mecanismo**
 
-**Situação em que a escolha contemporânea é melhor:** módulos grandes com vários autores, em que um valor de tipo errado deve ser detectado ao compilar, e não quando um caminho raro do programa for executado.
+* Smalltalk: `/` entre inteiros devolve o valor exato, uma `Fraction` quando a divisão não é exata, `//` dá o quociente inteiro. Observado no experimento: `15 / 2` → `15/2 (Fraction)`.
+* Kotlin: `/` entre dois `Int` é divisão inteira e descarta a parte fracionária, para obter 7,5 é preciso um operando `Double`. Observado no experimento: `15 / 2` → `7 (Int)`.
 
-**Ponto em comum:** nas duas linguagens, `0.1 + 0.2 = 0.3` é falso. Os dois ambientes usam ponto flutuante binário, de modo que o problema vem da representação IEEE 754, e não da linguagem.
+**Decisão de projeto**
 
-## Testes
+* Smalltalk: a aritmética é escrita na própria biblioteca, na hierarquia `Number`, e por isso pode escolher a classe do resultado.
+* Kotlin: `Int` corresponde ao `int` da JVM, cuja divisão é a da máquina, por compatibilidade com Java e desempenho.
+
+**Vantagem**
+
+* Smalltalk: o resultado é exato e preserva igualdades que o ponto flutuante perde. Observado no experimento: `1/10 + (2/10) = (3/10)` → `true`. É útil em médias, proporções e notas.
+* Kotlin: a divisão tem custo de uma instrução e o tipo do resultado é sempre conhecido (`Int / Int` é `Int`).
+
+**Desvantagem**
+
+* Smalltalk: leitura do grupo: quem lê o código precisa saber que `/` pode devolver uma `Fraction`, e cada fração é um objeto alocado, mais caro que um inteiro.
+* Kotlin: a fração é descartada sem aviso, e esquecer o `.0` em `/ 2.0` produz uma média errada que compila normalmente. É possível observar isso no experimento, que resultou em 7 em vez de 7,5.
+
+**Trade-off**
+
+* Smalltalk: exatidão do resultado × custo e menor previsibilidade do tipo devolvido.
+* Kotlin: desempenho e tipo previsível × perda silenciosa da parte fracionária.
+
+### Comparação B: coerção automática e erro na execução × conversão explícita e erro na compilação
+
+**Mecanismo**
+
+* Smalltalk: operações mistas entre números são resolvidas por coerção automática na classe `Number`, um argumento não numérico só falha quando a linha executa. Observado no experimento: `3 + 'a'` → `MessageNotUnderstood: did not understand #generality`.
+* Kotlin: os tipos numéricos "não são subtipos uns dos outros" e não há conversão implícita em atribuições e argumentos. Observado no experimento (`falhas/ErroConversao.kt`): `val media: Double = soma` e `3 + "a"` são rejeitados pelo compilador.
+
+**Decisão de projeto**
+
+* Smalltalk: tipagem dinâmica, em que o tipo pertence ao objeto e a validade da operação é decidida no envio da mensagem.
+* Kotlin: tipagem estática, com conversão explícita para evitar "perda silenciosa de dados e comportamento inesperado".
+
+**Vantagem**
+
+* Smalltalk: não é preciso escolher tipos nem escrever conversões, `(1/2) = 0.5` funciona diretamente. Isso foi observado no experimento.
+* Kotlin: erros de tipo aparecem antes da execução, inclusive em caminhos do programa que raramente executam.
+
+**Desvantagem**
+
+* Smalltalk: leitura do grupo: um erro de tipo em um trecho pouco executado pode passar despercebido até ser alcançado em uso real.
+* Kotlin: mais código (`toDouble()`, `toInt()`) e mais regras para aprender, por exemplo que `Int + Long` é permitido mas `val x: Double = umInt` não é.
+
+**Trade-off**
+
+* Smalltalk: redigibilidade e flexibilidade × detecção tardia de erros (confiabilidade).
+* Kotlin: confiabilidade × redigibilidade de regras e conversões.
+
+### Comparação C: valores básicos como objetos uniformes × tipos mapeados para primitivos da JVM
+
+**Mecanismo**
+
+* Smalltalk: números, booleanos e caracteres são objetos de classes (`SmallInteger`, `True`, `Character`) e respondem a mensagens. O GNU Smalltalk otimiza `SmallInteger` guardando o valor no próprio ponteiro.
+* Kotlin: os valores se comportam como objetos no código, mas na JVM os não anuláveis "geralmente" são primitivos (`int`, `double`) e são encaixotados quando anuláveis ou genéricos. Isso quer dizer que, a especificação define como os tipos se comportam, mas não diz como eles devem ser guardados na memória.
+
+**Decisão de projeto**
+
+* Smalltalk: uniformidade do modelo, em que tudo é objeto e toda operação é mensagem.
+* Kotlin: oferecer uma visão de objetos ao programador sem abrir mão das representações eficientes da JVM.
+
+**Vantagem**
+
+* Smalltalk: ortogonalidade, pois as mesmas regras valem para números e para classes do usuário. Além de ser possível criar novas classes numéricas que participam da coerção, como o `Complex`.
+* Kotlin: eficiência, pois `Int` e `Double` não anuláveis são operados sem alocação de objetos.
+
+**Desvantagem**
+
+* Smalltalk: cada operação é um envio de mensagem, e tipos como `Fraction` e `FloatD` exigem objetos na memória.
+* Kotlin: a dupla representação aparece para o programador; comparar `Int?` por identidade (`===`) depende do cache de -128 a 127 da JVM.
+
+**Trade-off**
+
+* Smalltalk: simplicidade conceitual e extensibilidade × custo de execução.
+* Kotlin: desempenho × exceções na uniformidade do modelo (menor ortogonalidade).
+
+**Ponto em comum:** nas duas linguagens `0.1 + 0.2 = 0.3` é falso, porque ambas usam ponto flutuante binário (IEEE 754). Observado no experimento.
+
+## Experimentos
 
 | | Smalltalk | Kotlin |
 |---|---|---|
