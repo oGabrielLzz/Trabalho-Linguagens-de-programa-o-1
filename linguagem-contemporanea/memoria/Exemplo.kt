@@ -18,12 +18,15 @@ fun main() {
     copiaFila.removeLast()
     println("Tamanho copiaFila: ${copiaFila.size} | filaA: ${filaA.size}")
 
-    // Null safety em tempo de compilacao vs escape hatch '!!'
     val itemAusente: String? = null
     println("Tratamento seguro com ?: -> tamanho: ${itemAusente?.length ?: 0}")
 
-    // Exemplo de escape hatch inseguro (descomentar a linha abaixo gera java.long.NullPointerException em tempo de execução)
-    // println(itemAusente!!.length)
+    println("itemAusente?.length: ${itemAusente?.length}")
+    try {
+        println(itemAusente!!.length)
+    } catch (e: NullPointerException) {
+        println("!! lançou ${e::class.simpleName}")
+    }
 
     println()
     println()

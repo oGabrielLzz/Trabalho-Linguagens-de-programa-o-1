@@ -20,8 +20,9 @@ copiaFila removeLast.
 
 "Ausencia de valor"
 itemAusente := nil.
-('itemAusente e nil? ', itemAusente isNil printString) displayNl.
-itemAusente size displayNl.
+('itemAusente size: ', itemAusente size printString) displayNl.
+itemAusente asUppercase displayNl.
+'O script continuou após o erro.' displayNl.
 
 ('') displayNl.
 ('') displayNl.
