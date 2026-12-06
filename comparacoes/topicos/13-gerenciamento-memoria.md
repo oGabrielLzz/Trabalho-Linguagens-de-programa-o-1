@@ -1,5 +1,7 @@
 # 13 - Gerenciamento de memória
 
+Ambiente: GNU Smalltalk 3.2.5 (Debian) e Kotlin 2.4.21 em JDK 21, executados com Docker
+
 ## Pergunta que o tópico responde
 Como ambas linguagens gerenciam a alocação e liberação de memória entre pilha e heap, e quais as consequências da coleta automática de lixo em comparação a estratégias manuais?
 

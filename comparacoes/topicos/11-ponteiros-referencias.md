@@ -1,5 +1,7 @@
 # 11 - Ponteiros e referências
 
+Ambiente: GNU Smalltalk 3.2.5 (Debian) e Kotlin 2.4.21 em JDK 21, executados com Docker
+
 ## Pergunta que o tópico responde
 Como ambas linguagens lidam com referências a objetos e valores nulos? Quais consequências para a segurança e confiabilidade?
 

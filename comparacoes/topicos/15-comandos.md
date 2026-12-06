@@ -1,5 +1,7 @@
 # 15 - Comandos
 
+Ambiente: GNU Smalltalk 3.2.5 (Debian) e Kotlin 2.4.21 em JDK 21, executados com Docker
+
 ## Pergunta que o tópico responde
 Como ambas linguagens estruturam comandos de iteração, seleção condicional e retorno/desvio de fluxo, e quais são as consequências de usar mensagens com blocos em vez de palavras-chave reservadas?
 
