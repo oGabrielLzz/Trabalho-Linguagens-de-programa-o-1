@@ -1,4 +1,4 @@
-# 13 - Expressões
+# 14 - Expressões
 
 ## Pergunta que o tópico responde
 Como ambas linguagens avaliam expressões aritméticas, relacionais e booleanas, e quais são as consequências dessas escolhas para a leitura, a escrita e a confiabilidade do código?
@@ -36,10 +36,10 @@ println("Aprovado considerando a frequência: $aprovado")
 
 
 ## Decisões de projeto que explicam as diferenças
-Smalltalk foi projetada com base na ideia que toda computação ocorre pelo envio de mensagens aos objetos, mantendo gramática mínia e uniforme sem criação de precedência complexa entre operadores. Já Kotlin foi projetada paar oferecer sintaxe previsível e familiar em linguagens modernas sobre a JVM, com regras explícitas de precedência e tipagem estática.
+Smalltalk foi projetada com base na ideia de que toda computação ocorre pelo envio de mensagens aos objetos, mantendo gramática mínima e uniforme sem criação de precedência complexa entre operadores. Já Kotlin foi projetada para oferecer sintaxe previsível e familiar em linguagens modernas sobre a JVM, com regras explícitas de precedência e tipagem estática.
 
 ## Consequências e trade-offs
-Uniformidade de mensagens vs. precedência e sintaxe de operadores: A abordagem do Smalltalk favorece a ortogonalidade e a facilidade de aprendizado da sintaxe básica, pois possui poucas regras, mas exige uso frequente de parênteses e blocos para evitar surpresas na ordem de avaliação, o que prejudica a redigibilidade em expressões mias complexas. A abordagem do Kotlin favorece a legibilidade e a previsibilidade imediata para quem vem de linguagens imperativas/OO tradicionais, ao custo de mais regras de precedência e operadores na linguagem.
+Uniformidade de mensagens vs. precedência e sintaxe de operadores: A abordagem do Smalltalk favorece a ortogonalidade e a facilidade de aprendizado da sintaxe básica, pois possui poucas regras, mas exige uso frequente de parênteses e blocos para evitar surpresas na ordem de avaliação, o que prejudica a redigibilidade em expressões mais complexas. A abordagem do Kotlin favorece a legibilidade e a previsibilidade imediata para quem vem de linguagens imperativas/OO tradicionais, ao custo de mais regras de precedência e operadores na linguagem.
 
 ## Experimento
 Arquivos: linguagem-contemporanea\expressoes\Exemplo.kt e linguagem-historica\expressoes\Exemplo.st
