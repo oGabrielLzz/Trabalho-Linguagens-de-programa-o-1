@@ -12,3 +12,10 @@ Object subclass: Avaliacao [
 
 (Avaliacao verificarNotas: #(5 7 9)) displayNl.
 (Avaliacao verificarNotas: #(4 6)) displayNl.
+
+Integer extend [
+    vezes: aBlock [
+        1 to: self do: [:i | aBlock value: i]
+    ]
+]
+3 vezes: [:i | ('Repetição ', i printString) displayNl].
