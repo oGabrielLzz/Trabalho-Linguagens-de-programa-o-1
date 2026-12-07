@@ -1,11 +1,13 @@
-Object subclass: Avaliacao [
-    Avaliacao class >> situacao: nota [
-        ^(nota >= 7) ifTrue: ['aprovada'] ifFalse: ['em recuperação']
-    ]
-]
+Matematica >> fatorialDe: n
+    n <= 1 ifTrue: [ ^ 1 ].
+    ^ n * (self fatorialDe: n - 1)
 
-#(6 7) do: [:nota |
-    | resultado |
-    resultado := Avaliacao situacao: nota.
-    ('Nota ', nota printString, ': ', resultado) displayNl.
-].
+Matematica >> maximoEntre: a e: b
+    a > b
+        ifTrue: [ ^ a ]
+        ifFalse: [ ^ b ]
+
+| calc resFat resMax |
+calc := Matematica new.
+resFat := calc fatorialDe: 5.
+resMax := calc maximoEntre: 10 e: 25.

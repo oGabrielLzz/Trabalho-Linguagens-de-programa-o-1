@@ -1,10 +1,12 @@
-fun situacao(nota: Int): String {
-    return if (nota >= 7) "aprovada" else "em recuperação"
+fun fatorial(n: Int): Long {
+    if (n <= 1) return 1L
+    return n * fatorial(n - 1)
 }
 
+fun maximo(a: Int, b: Int): Int = if (a > b) a else b
+
 fun main() {
-    for (nota in listOf(6, 7)) {
-        val resultado = situacao(nota)
-        println("Nota $nota: $resultado")
-    }
+    val resFat = fatorial(5)
+    val resMax = maximo(10, 25)
+    println("Fatorial: $resFat | Máximo: $resMax")
 }
