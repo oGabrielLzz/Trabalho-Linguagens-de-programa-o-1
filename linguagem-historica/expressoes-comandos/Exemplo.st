@@ -13,3 +13,5 @@ pontos := [
 ('Nota registrada: ', registrada printString) displayNl.
 ('Situação: ', situacao) displayNl.
 ('Pontos com bônus: ', pontos printString) displayNl.
+
+('ifTrue: sem else: ', (false ifTrue: ['x']) printString) displayNl.

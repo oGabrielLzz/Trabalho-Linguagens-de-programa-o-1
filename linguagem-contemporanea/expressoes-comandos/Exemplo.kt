@@ -8,7 +8,6 @@ fun main() {
         val bonus = 2
         registrada + bonus
     }
-    
     println("Nota registrada: $registrada")
     println("Situação: $situacao")
     println("Pontos com bônus: $pontos")
