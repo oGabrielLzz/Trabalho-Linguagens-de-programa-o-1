@@ -10,31 +10,10 @@ Em GNU Smalltalk os objetos criados dinamicamente residem na heap e têm seu cic
 
 No experimento, o objeto OrderedCollection atribuído a alvo é mantido vivo enquanto existe uma referência forte para ele, fazendo com que a consulta ao WeakArray retorne false. Após remover a referência forte e acionar o coletor de lixo, o coletor libera o objeto e a referência fraca passa a ser true, demonstrando que referências fracas não impedem a coleta de lixo.
 
-Trecho de código:
-alvo := OrderedCollection with: 'Dado temporario'.
-fraca := WeakArray with: alvo.
-('Antes de soltar referencia forte, fraca isNil? ', (fraca at: 1) isNil printString) displayNl.
-
-alvo := nil.
-ObjectMemory globalGarbageCollect.
-('Apos soltar referencia e rodar GC, fraca isNil? ', (fraca at: 1) isNil printString) displayNl.
-
 ## Como Kotlin trata
 Kotlin organiza a memória entre a pilha de execução e a heap. Assim como em Smalltalk, não existe gerenciamento manual de memória nem ownership. Toda a liberação de objetos sem referências fortes é delegada ao Garbage Collector da JVM.
 
 No experimento, alvo aponta para uma lista mutável na heap e WeakReference(alvo) cria uma referência fraca para esse mesmo objeto. Enquanto alvo mantém a referência forte, fraca.get() == null resulta em false. Após atribuir alvo = null e solicitar a coleta à JVM com System.gc(), o coletor reclama o objeto e fraca.get() == null passa a retornar true.
-
-Trecho de código:
-var alvo: MutableList<String>? = mutableListOf("Dado temporario")
-val fraca = WeakReference(alvo)
-
-println("Antes de soltar referencia forte, fraca e null? ${fraca.get() == null}")
-
-alvo = null
-System.gc()
-Thread.sleep(100)
-
-println("Apos soltar referencia , fraca eh null? ${fraca.get() == null}")
 
 ## Diferenças
 

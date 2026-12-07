@@ -12,44 +12,12 @@ No experimento, a iteração sobre a lista acontece enviando a mensagem do: para
 
 Para provar que ifTrue: e do: são mensagens comuns, o experimento define vezes: em Integer (Integer extend), sem alterar a linguagem; a nova estrutura funciona como as nativas
 
-Trecho de código:
-Object subclass: Avaliacao [
-    Avaliacao class >> verificarNotas: notas [
-        notas do: [:nota |
-            ('Verificando: ', nota printString) displayNl.
-            (nota >= 7) ifTrue: [
-                ^'Primeira nota aprovada: ', nota printString
-            ].
-        ].
-        ^'Nenhuma nota aprovada'
-    ]
-]
-
-(Avaliacao verificarNotas: #(5 7 9)) displayNl.
-(Avaliacao verificarNotas: #(4 6)) displayNl.
-
 ## Como Kotlin trata
 Em Kotlin, o controle de fluxo utiliza construções sintáticas e palavras-chave nativas da linguagem (for, if e return), com blocos delimitados por chaves ({...}).
 
 No experimento, o laço for (nota in notas) percorre sequencialmente os elementos da lista, a estrutura condicional if (nota >= 7) verifica a condição booleana e a instrução return encerra imediatamente a função verificarNotas, devolvendo o resultado ao chamador sem avaliar os elementos restantes (como o 9 na primeira chamada).
 
 For com return retorna da função envolvente. Retorno não-local de dentro de uma lambda só é permitido quando a lambda é passada a uma função inline. O experimento também define repetir como função inline, o que mostra que Kotlin permite estruturas definidas pelo usuário, mas como extensão sobre as palavras-chave.
-
-Trecho de código:
-fun verificarNotas(notas: List<Int>): String {
-    for (nota in notas) {
-        println("Verificando: $nota")
-        if (nota >= 7) {
-            return "Primeira nota aprovada: $nota"
-        }
-    }
-    return "Nenhuma nota aprovada"
-}
-
-fun main() {
-    println(verificarNotas(listOf(5, 7, 9)))
-    println(verificarNotas(listOf(4, 6)))
-}
 
 ## Diferenças
 

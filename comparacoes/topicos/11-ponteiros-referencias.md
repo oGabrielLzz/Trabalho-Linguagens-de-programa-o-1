@@ -10,35 +10,10 @@ Em GNU Smalltalk, não existem ponteiros explícitos nem aritmética de ponteiro
 
 Em Smalltalk, a ausência de valor é nil, único objeto da classe UndefinedObject. Como qualquer objeto, ele responde às mensagens que herda de Object: nil size resulta em 0, pois size é herdada de Object. Já nil asUppercase falha com did not understand #asUppercase; o ambiente imprime o erro e o script segue para o comando seguinte. O erro só aparece quando a mensagem é enviada.
 
-Trecho de código:
-('Mesmo objeto? ', (filaA == filaB) printString) displayNl.
-
-('Tamanho de filaA antes de alterar filaB: ', filaA size printString) displayNl.
-filaB add: 'Slides'.
-('Tamanho de filaA apos alterar filaB: ', filaA size printString) displayNl.
-
-copiaFila := filaA copy. "Novo objeto"
-('Copia e o mesmo objeto? ', (filaA == copiaFila) printString) displayNl.
-('Copia tem mesmo conteudo? ', (filaA = copiaFila) printString) displayNl.
-
 ## Como Kotlin trata
 Kotlin também não expõe ponteiros ou aritmética de ponteiros ao programador, e trabalha com referências gerenciadas a objetos na heap. O trecho "val filaB = filaA" utiliza aliasing assim como Smalltalk, toMutableList() cria outra lista com o mesmo conteúdo: a identidade difere (=== é falso) e a igualdade se mantém (== é verdadeiro).
 
 Em Kotlin, String não aceita null só String? aceita. Para usar um String?, o código precisa de ?., ?: ou !!. Sem nenhum deles, o compilador recusa o código. O operador !! contorna a verificação, e o experimento mostrou que ele lança NullPointerException em execução.
-
-Trecho de código:
-println("Mesmo objeto? ${filaA === filaB}")
-
-println("Tamanho de filaA antes de alterar filaB: ${filaA.size}")
-filaB.add("Slides")
-println("Tamanho de filaA apos alterar filaB: ${filaA.size}")
-
-val copiaFila = filaA.toMutableList() // Nova lista independente
-println("Copia e o mesmo objeto? ${filaA === copiaFila}")
-println("Copia tem mesmo conteudo? ${filaA == copiaFila}")
-
-copiaFila.removeLast()
-println("Tamanho copiaFila: ${copiaFila.size} | filaA: ${filaA.size}")
 
 ## Diferenças
 

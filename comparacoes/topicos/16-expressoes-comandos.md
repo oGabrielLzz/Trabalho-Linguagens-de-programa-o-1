@@ -8,30 +8,8 @@ Em ambas linguagens atribuições, condicionais e blocos produzem valores como e
 ## Como Smalltalk trata
 Em GNU Smalltalk, praticamente tudo é expressão e produz um valor. A atribuição (:=) avalia para o valor atribuído, permitindo encadeamentos ou uso direto dentro de outra expressão; as estruturas condicionais são mensagens (ifTrue:ifFalse:) enviadas a booleanos que retornam o resultado do bloco escolhido; e blocos ([...]) avaliados com value produzem o valor de sua última expressão. False ifTrue: ['x'] devolve nil, pois não há ramo ifFalse:. O programa continua, e o erro, se existir, só aparece depois, quando alguém usar esse nil.
 
-Trecho de código:
-nota := 6.
-registrada := (nota := nota + 1).
-situacao := (registrada >= 7) ifTrue: ['aprovada'] ifFalse: ['em recuperação'].
-
-pontos := [
-    | bonus |
-    bonus := 2.
-    registrada + bonus
-] value.
-
 ## Como Kotlin trata
 Em Kotlin, algumas construções como if/else e blocos com run { ... } são expressões e produzem valores (com a última expressão do bloco definindo o valor retornado), enquanto a atribuição (=) não é expressão: ela é um comando/instrução que não produz valor utilizável em expressões maiores. A tentativa de usar a atribuição como valor (val registrada = (nota = nota + 1)) não compila: only expressions are allowed in this context (falha/Atribuicao.kt). A especificação diz que atribuições não são expressões. If usado como valor também exige else (falha/IfSemElse.kt).
-
-Trecho de código:
-var nota = 6
-nota = nota + 1
-val registrada = nota
-val situacao = if (registrada >= 7) "aprovada" else "em recuperação"
-
-val pontos = run {
-    val bonus = 2
-    registrada + bonus
-}
 
 ## Diferenças
 

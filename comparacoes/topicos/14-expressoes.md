@@ -10,28 +10,10 @@ Em GNU Smalltalk, operações aritméticas e relacionais são expressas como env
 
 Mensagens unárias têm precedência sobre as binárias, e estas sobre as de palavra-chave; mensagens de mesma precedência avaliam da esquerda para a direita. Por isso 2 + 3 * 4 vale 20, e não 14. 7 / 2 produz a fração 7/2, e // é a divisão inteira. Em and:, o argumento é um bloco, e o segundo operando só é avaliado quando necessário (observado: 0 chamadas após false and:).
 
-Trecho de código:
-media := (6 + 8) // 2.
-notaSuficiente := media >= 7.
-aprovado := notaSuficiente and: [80 >= 75].
-
-('Média: ', media printString) displayNl.
-('Nota suficiente: ', notaSuficiente printString) displayNl.
-('Aprovado considerando a frequência: ', aprovado printString) displayNl.
-
 ## Como Kotlin trata
 Em Kotlin, expressões aritméticas, relacionais e booleanas seguem uma hierarquia de precedência de operadores e associatividade definida pela linguagem, produzindo valores tipados estaticamente como Int para a divisão inteira entre ints e Boolean para comparações e operações lógicas. O operador lógico && opera sobre valores booleanos.
 
 A multiplicação tem precedência sobre a soma, então 2 + 3 * 4 vale 14. && e || são avaliados de forma preguiçosa, como observado (0 chamadas após false &&). 7 / 2 com inteiros é a divisão inteira (3), e 7 / 2.0 dá 3.5.
-
-Trecho de código:
-val media = (6 + 8) / 2
-val notaSuficiente = media >= 7
-val aprovado = notaSuficiente && (80 >= 75)
-
-println("Média: $media")
-println("Nota suficiente: $notaSuficiente")
-println("Aprovado considerando a frequência: $aprovado")
 
 ## Diferenças
 
