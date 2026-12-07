@@ -77,9 +77,11 @@ docker compose run --rm kotlin memoria
 | `expressoes` | A média das notas alimenta uma comparação e uma condição lógica com a frequência. |
 | `memoria` | Duas referências compartilham uma lista. Remover um item da cópia preserva a original. |
 | `modularizacao` | O programa usa um cálculo definido em outro arquivo. Kotlin importa a função de um pacote e GNU Smalltalk carrega a classe com `fileIn:`. |
-| `tipos` | Inteiro, booleano, texto e coleção representam os dados de uma aluna. |
-| `strings` | Compare o tamanho de Ana e A😊, o primeiro caractere e a alteração de Ana para Eva. |
-| `variaveis` | Duas inscrições mostram a diferença entre reatribuir um contador e alterar uma coleção. |
+| `tipos` | A média das notas 7 e 8 com inteiros, frações ou reais, booleano e caractere; `3 + 'a'` falha na execução em Smalltalk e na compilação em Kotlin. |
+| `representacao` | O maior `Int` somado a 1 dá a volta em Kotlin; o maior `SmallInteger` somado a 1 vira `LargePositiveInteger`. Fatorial de 25 com `Int`, `Long`, `BigInteger` e em Smalltalk. |
+| `tipos-compostos` | Cadastro (`data class` × classe), índice por matrícula (`Map` × `Dictionary`) e figuras (`sealed` × subclasses). |
+| `strings` | Tamanho de Ana, A(emoji) e ação; alteração de Ana para Eva; concatenação repetida; `Symbol`. |
+| `variaveis` | Inscrições com `val`/`var`/`const val` × temporárias; literal somente leitura; objeto que sobrevive à variável local. |
 | `coleta` | A lista anterior continua acessível por outra referência após a reatribuição. |
 | `comandos` | Busca a primeira nota maior ou igual a 7 com seleção, repetição e retorno antecipado. |
 | `expressoes-comandos` | Compara o valor de uma atribuição, de uma condicional e de um bloco no cálculo de notas. |
@@ -106,4 +108,6 @@ docker compose run --rm kotlin strings
 
 ## Uso de Inteligência Artificial
 
-O grupo utilizou o Codex como apoio ao planejamento, à configuração do Docker, à elaboração do exemplo e dos testes e à documentação dos resultados.
+O grupo usou ferramentas de IA generativa como apoio, conforme a política do enunciado (seção 12). As informações foram buscadas em fontes bibliográfica. E cada afirmação técnica dos tópicos foi conferida na documentação oficial (especificação e documentação de Kotlin, manuais do GNU Smalltalk, Blue Book) ou em execução própria dos exemplos, e as fontes estão em [`docs/referencias.md`](docs/referencias.md). O grupo é responsável por todo o conteúdo entregue.
+
+Uso do Codex (OpenAI) e Claude (Anthropic) para apoio ao planejamento e organização inicial, à configuração do Docker, à elaboração dos exemplos e à documentação dos resultados.
