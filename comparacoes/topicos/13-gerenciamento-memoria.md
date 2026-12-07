@@ -48,5 +48,6 @@ Apos soltar referencia e rodar GC, fraca isNil? true
 Esse tópico foi executado juntamente com o tópico 11 na pasta referente a memoria de ambas linguagens.
 
 ## Referências
-GNU Project. GNU Smalltalk User's Guide / Library Reference;
-Kotlin Language Specification e documentação oficial
+GNU Smalltalk, User's Guide, https://www.gnu.org/software/smalltalk/manual/html_node/GC.html;
+GNU Smalltalk, Library Reference, WeakArray e ObjectMemory: https://www.gnu.org/software/smalltalk/manual-base/gst-base.html;
+Oracle, Javadoc WeakReference (versão 8): https://docs.oracle.com/javase/8/docs/api/java/lang/ref/WeakReference.html
