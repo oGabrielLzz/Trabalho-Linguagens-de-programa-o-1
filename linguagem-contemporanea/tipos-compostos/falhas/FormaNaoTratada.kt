@@ -1,7 +1,5 @@
-// Caso que falha DE PROPÓSITO (não é compilado pelo executar.sh, que só lê ./*.kt).
+// Caso que falha 
 // Equivale à classe Circulo do Exemplo.st: um novo caso da união sem tratamento.
-// Compilar manualmente para ver o diagnóstico:
-//   kotlinc linguagem-contemporanea/tipos-compostos/falhas/FormaNaoTratada.kt
 sealed interface Forma
 data class Retangulo(val base: Int, val altura: Int) : Forma
 data class Triangulo(val base: Int, val altura: Int) : Forma
