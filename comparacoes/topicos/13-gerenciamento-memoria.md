@@ -34,6 +34,7 @@ Uso de referências fracas: Permite observar ou armazenar objetos na heap sem im
 
 ## Experimento
 Arquivos: linguagem-contemporanea\memoria\Exemplo.kt e linguagem-historica\memoria\Exemplo.st
+
 Comando para rodar: docker compose run --rm -T kotlin memoria e docker compose run --rm -T smalltalk memoria
 
 Saídas:

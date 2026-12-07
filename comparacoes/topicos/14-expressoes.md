@@ -34,6 +34,7 @@ Uniformidade de mensagens vs. precedência e sintaxe de operadores: A abordagem 
 
 ## Experimento
 Arquivos: linguagem-contemporanea\expressoes\Exemplo.kt e linguagem-historica\expressoes\Exemplo.st
+
 Comando para rodar: docker compose run --rm -T kotlin expressoes e docker compose run --rm -T smalltalk expressoes
 
 Saídas:

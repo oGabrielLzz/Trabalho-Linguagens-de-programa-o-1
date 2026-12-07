@@ -36,6 +36,7 @@ Mensagens com blocos vs. palavras-chave reservadas: A abordagem do Smalltalk gar
 
 ## Experimento
 Arquivos: linguagem-contemporanea\comandos\Exemplo.kt e linguagem-historica\comandos\Exemplo.st
+
 Comando para rodar: docker compose run --rm -T kotlin comandos e docker compose run --rm -T smalltalk comandos
 
 Saídas:

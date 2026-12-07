@@ -33,6 +33,7 @@ Condicionais e blocos como expressões em ambas: Tratar condicionais e blocos co
 
 ## Experimento
 Arquivos: linguagem-contemporanea\expressoes-comandos\Exemplo.kt e linguagem-historica\expressoes-comandos\Exemplo.st
+
 Comando para rodar: docker compose run --rm -T kotlin expressoes-comandos e docker compose run --rm -T smalltalk expressoes-comandos
 
 Saídas:
@@ -52,9 +53,13 @@ ifTrue: sem else: nil
 ```
 
 Casos de falha:
-Arquivos: linguagem-contemporanea\expressoes-comandos\falha\Atribuicao.kt e linguagem-contemporanea\expressoes-comandos\falha\IfSemElse.kt
+Arquivos: linguagem-contemporanea\expressoes-comandos\falha\Atribuicao.kt e 
+linguagem-contemporanea\expressoes-comandos\falha\IfSemElse.kt
+
 Comando para rodar:
+
 docker compose run --rm -T --entrypoint sh kotlin -c "cd /codigo/expressoes-comandos/falha && kotlinc Atribuicao.kt -d /tmp/a.jar" e
+
 docker compose run --rm -T --entrypoint sh kotlin -c "cd /codigo/expressoes-comandos/falha && kotlinc IfSemElse.kt -d /tmp/b.jar"
 
 ATRIBUIÇÃO
