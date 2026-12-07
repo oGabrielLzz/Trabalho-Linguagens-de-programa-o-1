@@ -10,8 +10,6 @@ Em GNU Smalltalk, não existem palavras-chave reservadas para estruturas de cont
 
 No experimento, a iteração sobre a lista acontece enviando a mensagem do: para o objeto com um bloco que recebe cada elemento (:nota), a seleção condicional ocorre enviando ifTrue: ao objeto booleano resultante de nota >= 7, e o retorno antecipado é feito pelo operador ^, que realiza um retorno não-local e encerra imediatamente a execução do método verificarNotas: (interrompendo o laço na primeira nota >= 7).
 
-Para provar que ifTrue: e do: são mensagens comuns, o experimento define vezes: em Integer (Integer extend), sem alterar a linguagem; a nova estrutura funciona como as nativas
-
 ## Como Kotlin trata
 Em Kotlin, o controle de fluxo utiliza construções sintáticas e palavras-chave nativas da linguagem (for, if e return), com blocos delimitados por chaves ({...}).
 
