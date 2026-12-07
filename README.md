@@ -78,7 +78,10 @@ Cada tópico obrigatório tem um documento em [comparacoes/topicos/](comparacoes
 | 14 | [Expressões](comparacoes/topicos/14-expressoes.md) | Mensagens e precedência uniforme × operadores com precedência convencional |
 | 15 | [Comandos](comparacoes/topicos/15-comandos.md) | Controle de fluxo por mensagens com blocos × palavras-chave |
 | 16 | [Expressões × comandos](comparacoes/topicos/16-expressoes-comandos.md) | Quais construções produzem valor |
-| 17 a 20 | Subprogramas, parâmetros, passagem de parâmetros e funções como valores | Documento em elaboração |
+| 17 | [Subprogramas](comparacoes/topicos/17-subprogramas.md) | Métodos e blocos com despacho dinâmico × funções top-level, membro, locais e de extensão |
+| 18 | [Parâmetros](comparacoes/topicos/18-parametros.md) | Seletores posicionais e delegação × argumentos nomeados, padrão e vararg |
+| 19 | [Passagens de parâmetros](comparacoes/topicos/19-passagens-de-parametros.md) | Pass-by-sharing, avaliação estrita e ausência de modos out/inout |
+| 20 | [Funções como valores](comparacoes/topicos/20-funcoes-como-valores.md) | BlockClosure e retorno não-local × lambdas tipadas, closures e inline |
 | 21 | [Abstração](comparacoes/topicos/21-abstracao.md) | Abstração de processos e de dados (pilha) |
 | 22 | [TADs](comparacoes/topicos/22-tads.md) | Proteção de invariantes (nota válida no boletim) |
 | 23 | [Encapsulamento](comparacoes/topicos/23-encapsulamento.md) | Visibilidade por convenção × verificada pelo compilador |
@@ -87,7 +90,7 @@ Cada tópico obrigatório tem um documento em [comparacoes/topicos/](comparacoes
 | 26 | [Polimorfismo](comparacoes/topicos/26-polimorfismo.md) | Tipagem estrutural informal (basta entender a mensagem) × interfaces |
 | 27 | [Programação genérica](comparacoes/topicos/27-programacao-generica.md) | Reutilização sem declaração de tipo × parâmetros de tipo |
 | 28 | [Sobrecarga](comparacoes/topicos/28-sobrecarga.md) | Seletores distintos × sobrecarga por tipo estático |
-| 29 | Tratamento de exceções | Documento em elaboração |
+| 29 | [Tratamento de exceções](comparacoes/topicos/29-excecoes.md) | Mensagens on:do:/ensure: com retomada × try/catch/finally e Result sem checked exceptions |
 
 ## Síntese comparativa
 
