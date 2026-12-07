@@ -70,8 +70,19 @@ Situação: aprovada
 Pontos com bônus: 9
 
 Casos de falha:
+Arquivos: linguagem-contemporanea\expressoes-comandos\falha\Atribuicao.kt e linguagem-historica\expressoes-comandos\falha\IfSemElse.st
+Comando para rodar:
+docker compose run --rm -T --entrypoint sh kotlin -c "cd /codigo/expressoes-comandos/falha && kotlinc Atribuicao.kt -d /tmp/a.jar" e
+docker compose run --rm -T --entrypoint sh kotlin -c "cd /codigo/expressoes-comandos/falha && kotlinc IfSemElse.kt -d /tmp/b.jar"
 
+ATRIBUIÇÃO
+Atribuicao.kt:3:23: error: only expressions are allowed in this context.
+
+IF SEM ELSE
+IfSemElse.kt:3:21: error: 'if' must have both main and 'else' branches when used as an expression.
 
 ## Referências
-GNU Project. GNU Smalltalk User's Guide / Library Reference;
-Kotlin Language Specification e documentação oficial
+Kotlin, Language Specification, "Statements", seção Assignments: https://kotlinlang.org/spec/statements.html;
+Kotlin, Conditions and loops: https://kotlinlang.org/docs/control-flow.html;
+GNU Smalltalk, User's Guide, "The syntax": https://gnu.org/software/smalltalk/manual/html_node/The-syntax.html;
+Kotlin, Scope functions (run): https://kotlinlang.org/docs/scope-functions.html;
