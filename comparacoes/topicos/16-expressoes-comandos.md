@@ -41,7 +41,6 @@ val pontos = run {
 | Condicional | Mensagem ifTrue:ifFalse: retornando valor do bloco | Expressão if (...) ... else ... que produz valor |
 | Bloco com retorno de valor | Bloco [...] avaliado com value | Bloco (ex.: run { ... }) cuja última expressão é o valor |
 | if sem else usado como valor | devolve nil | erro de compilação |
-| a := b := 3 / a = b = 3 | permitido (atribuição é expressão) | não compila |
 
 
 ## Decisões de projeto que explicam as diferenças
@@ -68,9 +67,10 @@ SMALLTALK
 Nota registrada: 7
 Situação: aprovada
 Pontos com bônus: 9
+ifTrue: sem else: nil
 
 Casos de falha:
-Arquivos: linguagem-contemporanea\expressoes-comandos\falha\Atribuicao.kt e linguagem-historica\expressoes-comandos\falha\IfSemElse.st
+Arquivos: linguagem-contemporanea\expressoes-comandos\falha\Atribuicao.kt e linguagem-contemporanea\expressoes-comandos\falha\IfSemElse.kt
 Comando para rodar:
 docker compose run --rm -T --entrypoint sh kotlin -c "cd /codigo/expressoes-comandos/falha && kotlinc Atribuicao.kt -d /tmp/a.jar" e
 docker compose run --rm -T --entrypoint sh kotlin -c "cd /codigo/expressoes-comandos/falha && kotlinc IfSemElse.kt -d /tmp/b.jar"
