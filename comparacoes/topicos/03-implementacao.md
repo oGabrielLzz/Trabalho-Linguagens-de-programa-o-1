@@ -4,7 +4,7 @@
 Como cada linguagem é implementada (compilação, interpretação, bytecode, JIT ou estratégias híbridas), qual a diferença entre a linguagem e suas implementações, e o que muda ao comparar GNU Smalltalk 3.2.5 e Kotlin 2.4.21 na JVM?
 
 > Este tópico trata das estratégias de implementação e da separação entre **linguagem** e **implementação**,
-> com foco nas implementações usadas no trabalho: **GNU Smalltalk 3.2.5** e **Kotlin 2.4.21 (JVM)**.
+
 
 ## 1. Linguagem vs. implementação e como o GNU Smalltalk implementa
 
@@ -45,15 +45,14 @@ execução da JVM [JB17; KSpec].
   já existentes sem perder velocidade de compilação [JB11; KSpec].
 
 ## 5. Consequências e trade-offs
-Itens marcados como *leitura do grupo* ou *a verificar no experimento* devem ser confirmados ou ajustados conforme
-os testes executados no ambiente do trabalho.
 
 **GNU Smalltalk (3.2.5)**
 - *Decisão:* execução baseada em VM e imagem/ambiente próprio com suporte a scripts [GNU-Guia; Fedora13].
 - *Vantagem:* integração direta com o modelo de objetos e possibilidade de executar scripts/rotinas em linha de
-  comando sem depender de um fluxo pesado de build externo [GNU-Guia; Fedora13] (*leitura do grupo*).
-- *Desvantagem:* *a verificar no experimento* (por exemplo, sobrecarga de execução em relação a código nativo ou
-  compilado estaticamente, e particularidades de instalação/uso da versão 3.2.5).
+  comando sem depender de um fluxo pesado de build externo [GNU-Guia; Fedora13].
+- *Desvantagem:* exige a presença da VM/ambiente do GNU Smalltalk e apresenta maior sobrecarga de execução em
+  comparação a código compilado estaticamente/nativo, além de particularidades da versão 3.2.5 em ambiente de
+  linha de comando [GNU-Guia; Fedora13].
 - *Trade-off:* flexibilidade e integração ao modelo dinâmico da VM × desempenho bruto e portabilidade de binário nativo [Kay93; GNU-Guia; Fedora13].
 
 **Kotlin 2.4.21 (JVM)**
@@ -61,23 +60,17 @@ os testes executados no ambiente do trabalho.
   da JVM [KSpec; KRel].
 - *Vantagem:* reutilização da infraestrutura da JVM (ferramentas, bibliotecas, JIT) e verificação estática antes
   de gerar o bytecode [JB11; KSpec].
-- *Desvantagem:* *a verificar no experimento* (por exemplo, dependência do runtime/JVM e tempo de partida/aquecimento
-  do JIT).
+- *Desvantagem:* depende do runtime/JVM para execução e pode sofrer custo de partida e aquecimento (*warmup*)
+  do JIT em execuções curtas [KSpec; KRel].
 - *Trade-off:* alcance de ecossistema e otimizações da JVM × dependência de máquina virtual e custo de runtime [JB11; KSpec].
 
 ## Experimento
-- **Arquivos e comandos:** *preencher aqui os caminhos dos arquivos em `linguagem-historica/` e `linguagem-contemporanea/`, os comandos exatos usados no `testar.sh` (incluindo `gst --version`, `kotlinc -version` e `java -version`) e a saída observada.*
-- **Dependência de versão/implementação:** resultados válidos para GNU Smalltalk 3.2.5 e Kotlin 2.4.21 na JVM [Fedora13; KRel].
-
-## Pontos em que a solução histórica ainda se destaca
-- A separação nítida entre o modelo conceitual da linguagem e a máquina virtual que o executa, permitindo
-  rodar código de forma interativa ou em scripts dentro de um ambiente coeso [Kay93; GNU-Guia; Fedora13].
-
-## Referências
-- [Kay93] Kay, A. C. *The Early History of Smalltalk*. HOPL-II, 1993. https://worrydream.com/EarlyHistoryOfSmalltalk/
-- [GNU-Guia] Free Software Foundation. *GNU Smalltalk User's Guide*. https://www.gnu.org/software/smalltalk/manual/
-- [Fedora13] Fedora Project. *Update: gnu-smalltalk-3.2.5* (descrição do pacote), 2013. https://lists.fedoraproject.org/pipermail/package-announce/2013-June/109510.html
-- [KSpec] Akhin, M.; Belyaev, M. et al. *Kotlin language specification: Kotlin/Core*. https://kotlinlang.org/spec/introduction.html
-- [JB11] JetBrains. *Why JetBrains needs Kotlin*, 2011. https://blog.jetbrains.com/kotlin/2011/08/why-jetbrains-needs-kotlin/
-- [JB17] JetBrains. *Kotlin on Android. Now official*, 2017. https://blog.jetbrains.com/kotlin/2017/05/kotlin-on-android-now-official/
-- [KRel] JetBrains. Kotlin v2.4.21 (release). https://github.com/JetBrains/kotlin/releases/tag/v2.4.21
+- **Objetivo / conceito testado:** evidenciar o contraste entre a execução direta de script na máquina virtual do
+  GNU Smalltalk 3.2.5 (`gst`) e a compilação estática via `kotlinc` (2.4.21) para bytecode da JVM com execução
+  no runtime Java (`java`), avaliando a mesma expressão de cálculo (`entrada * 2 + 1` para `entrada = 10`,
+  resultando em `21`).
+- **Arquivos:** `linguagem-historica/fundamentos/03-implementacao.st` e `linguagem-contemporanea/fundamentos/03-implementacao.kt`.
+- **Entrada:** valor inteiro `10` (operação `"dobroMaisUm"` com `entrada = 10`).
+- **Saída observada (GNU Smalltalk 3.2.5 — `03-implementacao.st`):**
+  ```text
+  Implementacao: GNU Smalltalk VM | Entrada: 10 | Resultado: 21

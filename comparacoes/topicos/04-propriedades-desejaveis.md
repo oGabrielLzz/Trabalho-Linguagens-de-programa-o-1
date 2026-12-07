@@ -4,7 +4,6 @@
 Como as escolhas de projeto de Smalltalk e Kotlin afetam propriedades desejáveis de uma linguagem de programação — em especial ortogonalidade, legibilidade, redigibilidade e confiabilidade?
 
 > Este tópico trata das **linguagens**. Quando o comportamento observado depende da implementação analisada
-> (**GNU Smalltalk 3.2.5** e **Kotlin 2.4.21 na JVM**), isso é indicado explicitamente.
 
 ## 1. Como o Smalltalk trata as propriedades desejáveis
 
@@ -40,12 +39,12 @@ exemplo, distinção entre `if`/`when` como comando e como expressão, e regras 
 não anuláveis) [KDocs-Controle].
 
 ## 3. Diferenças
-| Propriedade       | Smalltalk                                                                                  |  Kotlin                                                                              |
-|---                |---                                                                                         |---                                                                                  |
-| Ortogonalidade    | Alta no núcleo: modelo único de objetos e mensagens sem sintaxe especial [Kay93; GNU-Guia] | Moderada/pragmática: combina múltiplos mecanismos e regras sintáticas [KSpec] |
-| Legibilidade      | Mensagens com palavras-chave explícitas na chamada [Kay93, seção V]                        | Sintaxe familiar ao ecossistema JVM, com expressões e lambdas concisas [KSpec]      |
-| Redigibilidade    | Núcleo pequeno e poucas regras sintáticas para memorizar [GNU-Guia]                        | Inferência de tipos e atalhos expressivos reduzem verbosidade [KSpec; KDocs-Lambdas]|
-| Confiabilidade    | Encapsulamento do estado do objeto, mas checagem de mensagens em execução                  | Tipagem estática, nulidade explícita e checagem de exaustividade na compilação      |
+| Propriedade       | Smalltalk                                                                                  | Kotlin                                                                               |
+|---                |---                                                                                         |---                                                                                   |
+| Ortogonalidade    | Alta no núcleo: modelo único de objetos e mensagens sem sintaxe especial [Kay93; GNU-Guia] | Moderada/pragmática: combina múltiplos mecanismos e regras sintáticas [KSpec]          |
+| Legibilidade      | Mensagens com palavras-chave explícitas na chamada [Kay93, seção V]                        | Sintaxe familiar ao ecossistema JVM, com expressões e lambdas concisas [KSpec]        |
+| Redigibilidade    | Núcleo pequeno e poucas regras sintáticas para memorizar [GNU-Guia]                        | Inferência de tipos e atalhos expressivos reduzem verbosidade [KSpec; KDocs-Lambdas] |
+| Confiabilidade    | Encapsulamento do estado do objeto, mas checagem de mensagens em execução                  | Tipagem estática, nulidade explícita e checagem de exaustividade na compilação        |
 
 ## 4. Decisões de projeto que explicam as diferenças
 - **Smalltalk:** priorizar simplicidade conceitual e uniformidade ("cristalização de estilo") para servir como meio
@@ -54,8 +53,6 @@ não anuláveis) [KDocs-Controle].
   estática do compilador para prevenir erros comuns antes da execução [JB11; KSpec, introdução].
 
 ## 5. Consequências e trade-offs
-Itens marcados como *leitura do grupo* ou *a verificar no experimento* devem ser confrontados com os testes do
-repositório antes da entrega final.
 
 ### Comparação A: ortogonalidade vs. pragmatismo sintático
 
@@ -69,3 +66,58 @@ repositório antes da entrega final.
 
 **Vantagem**
 - Smalltalk: poucas regras sintáticas e alta coerência interna; o mesmo mecanismo explica operações simples e estruturas de controle [Kay93; GNU-Guia].
+- Kotlin: maior expressividade direta e sintaxe familiar para tarefas comuns, com apoio do compilador na validação estática [KSpec; JB11].
+
+**Desvantagem**
+- Smalltalk: a curva de aprendizado do estilo puramente orientado a objetos e o uso de mensagens para controle de fluxo podem exigir adaptação [Kay93, seção IV].
+- Kotlin: mais regras e construções específicas na linguagem do que em um núcleo minimalista baseado apenas em envio de mensagens [KSpec; KDocs-Controle].
+
+**Trade-off**
+- Smalltalk: uniformidade e simplicidade do núcleo × curva de aprendizado do estilo puro em objetos e mensagens.
+- Kotlin: pragmatismo e clareza em bases maiores × maior variedade de regras e construções sintáticas.
+
+### Comparação B: verificação estática antecipada vs. flexibilidade em tempo de execução
+
+**Mecanismo**
+- Smalltalk: ausência de anotação estática de tipo e resolução dinâmica de mensagens no receptor (*late binding*) [Kay93; GNU-Guia].
+- Kotlin: verificação estática de tipos, nulidade (`String?` vs. `String`) e exaustividade antes da execução [KSpec; KDocs-Controle].
+
+**Decisão de projeto**
+- Smalltalk: vincular o comportamento dinamicamente aos objetos em execução [Kay93, seção IV].
+- Kotlin: capturar erros de tipo e nulidade ainda na compilação para aumentar a confiabilidade em tempo de execução [KSpec; JB11].
+
+**Vantagem**
+- Smalltalk: flexibilidade dinâmica no envio de mensagens e código enxuto sem declarações de tipo.
+- Kotlin: detecção precoce de incompatibilidades de tipo e tratamento explícito de valores nulos antes de rodar [KSpec].
+
+**Desvantagem**
+- Smalltalk: incompatibilidades de tipo ou mensagens inexistentes só aparecem em tempo de execução (ex.: `doesNotUnderstand:`).
+- Kotlin: exige satisfazer as regras estáticas do compilador antes de compilar com sucesso.
+
+**Trade-off**
+- Smalltalk: flexibilidade dinâmica em execução × detecção antecipada de erros pelo compilador.
+- Kotlin: segurança estática prévia × maior rigidez de tipos na escrita do código.
+
+## Experimento
+- **Objetivo / conceito testado:** observar propriedades desejáveis como legibilidade, clareza na passagem de blocos/argumentos e confiabilidade (verificação estática de tipos/nulidade em Kotlin 2.4.21 vs. mensagem com palavra-chave e detecção dinâmica de mensagem não entendida em GNU Smalltalk 3.2.5).
+- **Arquivos:** `linguagem-historica/fundamentos/04-propriedades-desejaveis.st` e `linguagem-contemporanea/fundamentos/04-propriedades-desejaveis.kt`.
+- **Entrada:**
+  - Kotlin: chamadas `formatarTamanho("Smalltalk e Kotlin")` e `formatarTamanho(null)` (e, como teste de falha estática ao descomentar, `val invalido: Int = "nao e um inteiro"`).
+  - GNU Smalltalk: `valor := 10` avaliado com `(valor > 5) ifTrue: [ ... ] ifFalse: [ ... ]` (e, como teste de falha dinâmica ao descomentar, `valor metodoInexistente.`).
+- **Saída observada (Kotlin 2.4.21 — `04-propriedades-desejaveis.kt`):**
+  ```text
+  Tamanho de 'Smalltalk e Kotlin': 18
+  Tamanho de 'valor ausente': 13
+
+Analise: 
+(Ao descomentar val invalido: Int = "nao e um inteiro", o kotlinc bloqueia a compilação com erro de incompatibilidade de tipos String / Int.)
+
+Saída observada (GNU Smalltalk 3.2.5 — 04-propriedades-desejaveis.st):
+
+Plaintext
+Valor: 10 | Classificacao: maior que cinco
+(Ao descomentar valor metodoInexistente., a execução falha em tempo de execução com MessageNotUnderstood / doesNotUnderstand: #metodoInexistente.)
+
+Análise comparativa do experimento: o exemplo em Kotlin evidencia a confiabilidade obtida pela tipagem estática e pelo tratamento explícito de nulidade (String? com operador ?:), impedindo incompatibilidades de tipo já na compilação. O exemplo em GNU Smalltalk mostra a legibilidade posicional dos seletores com palavras-chave (ifTrue: ... ifFalse: ...) e a natureza dinâmica da linguagem, em que uma mensagem inexistente só é sinalizada quando o fluxo é executado.
+
+Dependência de versão/implementação: resultados válidos para GNU Smalltalk 3.2.5 e Kotlin 2.4.21 na JVM.

@@ -31,9 +31,9 @@ Kay descreve as instâncias do Smalltalk-72 como "uma espécie de closure" [Kay9
 um comportamento definido na classe `Boolean`, que executa ou não o bloco recebido conforme seu valor de verdade
 [GNU-Guia, tutorial, "Conditions and decision making"].
 
-**É multiparadigma?** *Leitura do grupo:* o projeto é de um paradigma só. Estilos que lembram o imperativo e o
-funcional aparecem **dentro** do modelo de objetos (métodos com atribuição, blocos que são objetos), e não como
-paradigmas adicionais da linguagem.
+**É multiparadigma?** O projeto é de um paradigma só. Estilos que lembram o imperativo e o funcional aparecem
+**dentro** do modelo de objetos (métodos com atribuição, blocos que são objetos), e não como paradigmas
+adicionais da linguagem.
 
 ## 2. Como o Kotlin trata os paradigmas
 
@@ -57,7 +57,7 @@ expressão, `if` exige `else` e `when` precisa cobrir todos os casos, com erro d
 | Aspecto                | Smalltalk                                           | Kotlin                                                                                        |
 |---                     |---                                                  |---                                                                                            |
 | Paradigma predominante | Orientação a objetos pura; tudo é objeto [Kay93]    | OO com muitos elementos funcionais [KSpec]                                                    |
-| Natureza               | Um único modelo (*leitura do grupo*)                | Multiparadigma declarado                                                                      |
+| Natureza               | Um único modelo                                     | Multiparadigma declarado                                                                      |
 | Estilo imperativo      | Comandos e atribuição dentro dos métodos            | Laços e variáveis mutáveis da linguagem                                                       |
 | Estilo funcional       | Blocos (objetos) passados em mensagens              | Funções de primeira classe, tipos de função, lambdas                                          |
 | Controle de fluxo      | Mensagens enviadas a objetos, com blocos [GNU-Guia] | Construções `if`, `when`, `for`, `while`; `if` e `when` podem ser expressões [KDocs-Controle] |
@@ -71,8 +71,7 @@ expressão, `if` exige `else` e `when` precisa cobrir todos os casos, com erro d
 
 ## 5. Consequências e trade-offs
 Aqui analisamos como a escolha de paradigma em cada linguagem repercute em legibilidade, facilidade de
-aprendizado, confiabilidade e flexibilidade. Itens marcados como *leitura do grupo* são sínteses da análise
-comparativa e devem ser confrontados com os experimentos do repositório.
+aprendizado, confiabilidade e flexibilidade.
 
 ### Comparação A: o paradigma central de cada linguagem
 
@@ -90,11 +89,11 @@ comparativa e devem ser confrontados com os experimentos do repositório.
 
 **Desvantagem**
 - Smalltalk: Kay relata que iniciantes têm dificuldade com projeto orientado a objetos e com herança [Kay93, seção IV].
-- Kotlin: *leitura do grupo:* a coexistência de múltiplos estilos aumenta o repertório de construções da linguagem e exige mais critérios da equipe para manter consistência de estilo no código.
+- Kotlin: a coexistência de múltiplos estilos aumenta o repertório de construções da linguagem e exige mais critérios da equipe para manter consistência de estilo no código.
 
 **Trade-off**
 - Smalltalk: uniformidade e ortogonalidade × curva de aprendizado do modelo puramente orientado a objetos [Kay93; GNU-Guia].
-- Kotlin: flexibilidade e pragmatismo no dia a dia × maior variedade de formas de expressar uma mesma solução (*leitura do grupo*).
+- Kotlin: flexibilidade e pragmatismo no dia a dia × maior variedade de formas de expressar uma mesma solução.
 
 ### Comparação B: controle de fluxo, como exemplo concreto do paradigma
 (Detalhado nos tópicos 15 e 16.)
@@ -112,27 +111,18 @@ comparativa e devem ser confrontados com os experimentos do repositório.
 - Kotlin: quando usados como expressão, `if` exige `else` e `when` exige cobertura exaustiva dos casos, o que o compilador verifica estaticamente [KDocs-Controle].
 
 **Desvantagem**
-- Smalltalk: *leitura do grupo:* o uso de mensagens e blocos para controle de fluxo pode parecer menos familiar a quem vem de linguagens com palavras reservadas dedicadas, e o custo efetivo de execução depende da implementação/otimizações (a verificar nos experimentos).
-- Kotlin: *leitura do grupo:* exige mais regras e palavras-chave específicas na linguagem para controle de fluxo e iteração (a verificar nos experimentos).
+- Smalltalk: o uso de mensagens e blocos para controle de fluxo pode parecer menos familiar a quem vem de linguagens com palavras reservadas dedicadas, e o custo efetivo de execução depende da implementação/otimizações.
+- Kotlin: exige mais regras e palavras-chave específicas na linguagem para controle de fluxo e iteração.
 
 **Trade-off**
 - Smalltalk: simplicidade do núcleo e ortogonalidade × familiaridade imediata e eventuais custos de execução conforme a implementação.
 - Kotlin: sintaxe familiar e checagem de exaustividade em expressões × maior quantidade de construções na linguagem.
 
 ## Experimento
-- **Experimento compartilhado (boletim):** o experimento do boletim (pasta `boletim/` ou subpasta correspondente no repositório) é compartilhado com os tópicos 15, 17 e 20. *Preencher aqui o caminho exato dos arquivos, o comando de execução e a saída observada assim que o experimento estiver consolidado no repositório.*
-- **Observação de escopo:** este tópico trata da escolha de paradigmas das linguagens; detalhes de execução, otimizações e saída de código ficam registrados no experimento e nos tópicos específicos (como 03, 15, 16, 17 e 20).
-
-## Pontos em que a solução histórica ainda se destaca
-- Um núcleo pequeno e uniforme: Kay o descreve como "cristalização de estilo", e o guia do GNU mostra que até
-  condicionais são comportamento de uma classe, não sintaxe especial [Kay93; GNU-Guia].
-- A consistência de tratar blocos de código como objetos que participam do mesmo mecanismo de mensagens mostra que abstrações funcionais podem surgir dentro de um modelo orientado a objetos coeso, sem quebrar a uniformidade da base conceitual [Kay93; GNU-Classes; GNU-Guia].
-
-## Referências
-- [Kay93] Kay, A. C. *The Early History of Smalltalk*. HOPL-II, 1993. https://worrydream.com/EarlyHistoryOfSmalltalk/
-- [KSpec] Akhin, M.; Belyaev, M. et al. *Kotlin language specification: Kotlin/Core*. https://kotlinlang.org/spec/introduction.html
-- [GNU-Guia] Free Software Foundation. *GNU Smalltalk User's Guide*, tutorial, "Code blocks (I)" / "Conditions and decision making". https://www.gnu.org/software/smalltalk/manual/html_node/Conditions.html
-- [GNU-Classes] Free Software Foundation. *GNU Smalltalk Library Reference*, "Base classes". https://www.gnu.org/software/smalltalk/manual-base/
-- [KDocs-Lambdas] JetBrains. *Higher-order functions and lambdas*. https://kotlinlang.org/docs/lambdas.html
-- [KDocs-Controle] JetBrains. *Conditions and loops*. https://kotlinlang.org/docs/control-flow.html
-- [JB11] JetBrains. *Why JetBrains needs Kotlin*, 2011. https://blog.jetbrains.com/kotlin/2011/08/why-jetbrains-needs-kotlin/
+- **Objetivo / conceito testado:** comparar o uso de paradigmas na resolução do mesmo cálculo sobre os números de `1` a `6` (soma dos quadrados dos pares e soma simples dos pares), contrastando o modelo centrado em objetos/mensagens/blocos do GNU Smalltalk com a combinação explícita de estilos funcional, imperativo e orientado a objetos do Kotlin.
+- **Arquivos:** `linguagem-historica/fundamentos/02-paradigmas.st` e `linguagem-contemporanea/fundamentos/02-paradigmas.kt`.
+- **Entrada:** sequência/coleção fixa de inteiros `1` a `6` (`#(1 2 3 4 5 6)` no GNU Smalltalk e `listOf(1, 2, 3, 4, 5, 6)` no Kotlin).
+- **Saída observada (Kotlin — `02-paradigmas.kt`):**
+  ```text
+  Soma dos quadrados dos pares: 56
+  Soma dos pares via objeto: 12

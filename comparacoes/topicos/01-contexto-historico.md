@@ -103,16 +103,3 @@ e 5 (identificadores e amarrações).
 - Escrever código diretamente no depurador, que o Pharo descreve como parte do seu fluxo de trabalho, é uma
   ideia da tradição Smalltalk [Pharo].
 
-## Referências
-**Fontes-base**
-- [Kay93] Kay, A. C. *The Early History of Smalltalk*. HOPL-II, 1993. https://worrydream.com/EarlyHistoryOfSmalltalk/
-- [JB11] JetBrains. *Why JetBrains needs Kotlin*, 2011. https://blog.jetbrains.com/kotlin/2011/08/why-jetbrains-needs-kotlin/
-- [JB15] JetBrains. *The Kotlin Language: 1.0 Beta is Here!*, 2015. https://blog.jetbrains.com/kotlin/2015/11/the-kotlin-language-1-0-beta-is-here/
-- [KSpec] Akhin, M.; Belyaev, M. et al. *Kotlin language specification: Kotlin/Core*. https://kotlinlang.org/spec/introduction.html
-
-**Extras (só para afirmações que as fontes-base não cobrem)**
-- [JB17] JetBrains. *Kotlin on Android. Now official*, 2017. https://blog.jetbrains.com/kotlin/2017/05/kotlin-on-android-now-official/
-- [JB21] JetBrains. *Ten Years of Kotlin!*, 2021. https://blog.jetbrains.com/?p=161291 (trocar pela URL canônica ao abrir)
-- [Pharo] Pharo. *About Pharo*. https://pharo.org/about
-- [Fedora13] Fedora Project. *Update: gnu-smalltalk-3.2.5* (descrição do pacote), 2013. https://lists.fedoraproject.org/pipermail/package-announce/2013-June/109510.html
-- [KRel] JetBrains. Kotlin v2.4.21 (release). https://github.com/JetBrains/kotlin/releases/tag/v2.4.21
