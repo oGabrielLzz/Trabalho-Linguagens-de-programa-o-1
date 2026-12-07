@@ -37,15 +37,19 @@ Comando para rodar: docker compose run --rm -T kotlin expressoes-comandos e dock
 
 Saídas:
 KOTLIN
+```text
 Nota registrada: 7
 Situação: aprovada
 Pontos com bônus: 9
+```
 
 SMALLTALK
+```text
 Nota registrada: 7
 Situação: aprovada
 Pontos com bônus: 9
 ifTrue: sem else: nil
+```
 
 Casos de falha:
 Arquivos: linguagem-contemporanea\expressoes-comandos\falha\Atribuicao.kt e linguagem-contemporanea\expressoes-comandos\falha\IfSemElse.kt
@@ -54,10 +58,14 @@ docker compose run --rm -T --entrypoint sh kotlin -c "cd /codigo/expressoes-coma
 docker compose run --rm -T --entrypoint sh kotlin -c "cd /codigo/expressoes-comandos/falha && kotlinc IfSemElse.kt -d /tmp/b.jar"
 
 ATRIBUIÇÃO
+```text
 Atribuicao.kt:3:23: error: only expressions are allowed in this context.
+```
 
 IF SEM ELSE
+```text
 IfSemElse.kt:3:21: error: 'if' must have both main and 'else' branches when used as an expression.
+```
 
 ## Referências
 Kotlin, Language Specification, "Statements", seção Assignments: https://kotlinlang.org/spec/statements.html;

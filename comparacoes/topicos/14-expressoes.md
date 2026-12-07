@@ -38,6 +38,7 @@ Comando para rodar: docker compose run --rm -T kotlin expressoes e docker compos
 
 Saídas:
 KOTLIN
+```text
 Média: 7
 Nota suficiente: true
 Aprovado considerando a frequência: true
@@ -47,8 +48,10 @@ Aprovado considerando a frequência: true
 7 / 2.0 = 3.5
 Chamadas após false &&: 0
 Chamadas após true &&: 1
+```
 
 SMALLTALK
+```text
 Média: 7
 Nota suficiente: true
 Aprovado considerando a frequência: true
@@ -58,6 +61,7 @@ Aprovado considerando a frequência: true
 7 // 2 = 3
 Chamadas após false and: 0
 Chamadas após true and: 1
+```
 
 ## Referências
 GNU Smalltalk, Library Reference, Number, Integer e Fraction: https://www.gnu.org/software/smalltalk/manual-base/gst-base.html;

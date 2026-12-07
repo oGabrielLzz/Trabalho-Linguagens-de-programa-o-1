@@ -40,6 +40,7 @@ Comando para rodar: docker compose run --rm -T kotlin comandos e docker compose 
 
 Saídas:
 KOTLIN
+```text
 Verificando: 5
 Verificando: 7
 Primeira nota aprovada: 7
@@ -49,8 +50,10 @@ Nenhuma nota aprovada
 Repetição 1
 Repetição 2
 Repetição 3
+```
 
 SMALLTALK
+```text
 Verificando: 5
 Verificando: 7
 Primeira nota aprovada: 7
@@ -60,6 +63,7 @@ Nenhuma nota aprovada
 Repetição 1
 Repetição 2
 Repetição 3
+```
 
 ## Referências
 GNU Smalltalk, User's Guide, tutorial, seções "Code blocks (I)" e "(II)": https://www.gnu.org/software/smalltalk/manual/html_node/Tutorial.html;

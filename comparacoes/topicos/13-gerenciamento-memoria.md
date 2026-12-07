@@ -38,12 +38,16 @@ Comando para rodar: docker compose run --rm -T kotlin memoria e docker compose r
 
 Saídas:
 KOTLIN
+```text
 Antes de soltar referencia forte, fraca e null? false
 Apos soltar referencia , fraca eh null? true
+```
 
 SMALLTALK
+```text
 Antes de soltar referencia forte, fraca isNil? false
 Apos soltar referencia e rodar GC, fraca isNil? true
+```
 
 Esse tópico foi executado juntamente com o tópico 11 na pasta referente a memoria de ambas linguagens.
 

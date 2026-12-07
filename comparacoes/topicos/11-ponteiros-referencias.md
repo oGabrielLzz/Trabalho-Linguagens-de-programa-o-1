@@ -40,6 +40,7 @@ Comando para rodar: docker compose run --rm -T kotlin memoria e docker compose r
 
 Saídas:
 KOTLIN
+```text
 Mesmo objeto? true
 Tamanho de filaA antes de alterar filaB: 1
 Tamanho de filaA apos alterar filaB: 2
@@ -49,8 +50,10 @@ Tamanho copiaFila: 1 | filaA: 2
 Tratamento seguro com ?: -> tamanho: 0
 itemAusente?.length: null
 !! lançou NullPointerException
+```
 
 SMALLTALK
+```text
 Mesmo objeto? true
 Tamanho de filaA antes de alterar filaB: 1
 Tamanho de filaA apos alterar filaB: 2
@@ -63,6 +66,7 @@ MessageNotUnderstood(Exception)>>signal (ExcHandling.st:254)
 UndefinedObject(Object)>>doesNotUnderstand: #asUppercase (SysExcept.st:1448)
 UndefinedObject>>executeStatements (Exemplo.st:24)
 O script continuou após o erro.
+```
 
 ## Referências
 GNU Smalltalk, Library Reference, classes Object e UndefinedObject: https://www.gnu.org/software/smalltalk/manual-base/gst-base.html;
