@@ -31,8 +31,8 @@ perda relevante de velocidade de compilação, o trabalho com múltiplas unidade
 já existentes é parte central do fluxo da linguagem na JVM [JB11; KSpec].
 
 ## 3. Diferenças
-| Aspecto                      | Smalltalk                                                                                    | Kotlin                                                              |
-|---                           |---                                                                                           |                               ---                                                                  |
+| Aspecto                      | Smalltalk                                                                                    | Kotlin                                                                              |
+|---                           |---                                                                                           |---                                                                                 |
 | Fluxo principal              | Atualização/carregamento incremental no ambiente/VM/imagem [Kay93; GNU-Guia]                 | Compilação de fontes/módulos para artefatos (`.class`/`.jar`) na JVM [KSpec; KRel] |
 | Relação com arquivos/build   | Menor ênfase em fluxo clássico de objeto+linker; uso em scripts/pacotes [GNU-Guia; Fedora13] | Compilação separada de módulos/arquivos com verificação estática de dependências [JB11; KSpec] |
 | Dependência da implementação | Forte ligação ao modelo de objetos/VM/imagem da implementação [Kay93; Fedora13]              | Depende do compilador (`kotlinc`) e do formato de artefato do alvo (JVM) [KSpec; KRel] |
@@ -44,8 +44,6 @@ já existentes é parte central do fluxo da linguagem na JVM [JB11; KSpec].
   facilitando projetos grandes e integração gradual com bases Java [JB11; KSpec, introdução].
 
 ## 5. Consequências e trade-offs
-Itens marcados como *leitura do grupo* ou *a verificar no experimento* devem ser confrontados com os testes do
-repositório antes da entrega final.
 
 ### Comparação A: atualização incremental/ambiente vivo vs. compilação separada em artefatos
 
@@ -58,16 +56,16 @@ repositório antes da entrega final.
 - Kotlin: privilegiar compilação modular verificada estaticamente e compatível com ferramentas/ecossistema da JVM [JB11; KSpec].
 
 **Vantagem**
-- Smalltalk: *leitura do grupo:* evita o ciclo tradicional de recompilar e religar todo um binário externo apenas
-  para testar ou atualizar definições no ambiente.
+- Smalltalk: evita o ciclo tradicional de recompilar e religar todo um binário externo apenas para testar ou
+  atualizar definições no ambiente [Kay93; GNU-Guia].
 - Kotlin: permite isolar mudanças em módulos/arquivos e validar contratos estáticos entre partes do sistema
   antes de executar [KSpec; JB11].
 
 **Desvantagem**
-- Smalltalk: *a verificar no experimento* (reprodutibilidade fora da imagem/ambiente ou efeitos de estado acumulado
-  podem exigir atenção no fluxo de execução).
-- Kotlin: *a verificar no experimento* (mudanças em interfaces/assinaturas compartilhadas exigem recompilação
-  das partes dependentes).
+- Smalltalk: reprodutibilidade fora da imagem/ambiente ou efeitos de estado acumulado exigem atenção no fluxo
+  de execução [Kay93; GNU-Guia; Fedora13].
+- Kotlin: mudanças em interfaces ou assinaturas compartilhadas exigem recompilação das partes dependentes
+  [KSpec; JB11].
 
 **Trade-off**
 - Smalltalk: agilidade e continuidade no ambiente de execução × reprodutibilidade/empacotamento externo tradicional.
@@ -84,34 +82,25 @@ repositório antes da entrega final.
 - Kotlin: garantir consistência de tipos entre módulos/arquivos durante a compilação [JB11; KSpec].
 
 **Vantagem**
-- Smalltalk: *leitura do grupo:* alta flexibilidade para evoluir métodos e comportamentos de forma iterativa.
+- Smalltalk: alta flexibilidade para evoluir métodos e comportamentos de forma iterativa [Kay93; GNU-Guia].
 - Kotlin: reduz o risco de incompatibilidades silenciosas entre unidades compiladas em momentos distintos [KSpec].
 
 **Desvantagem**
-- Smalltalk: *a verificar no experimento* (erros de incompatibilidade só aparecem quando o método/mensagem é
-  efetivamente exercitado em execução).
-- Kotlin: *a verificar no experimento* (erros de tipo ou referência entre unidades impedem a compilação até serem
-  corrigidos).
+- Smalltalk: erros de incompatibilidade só aparecem quando o método/mensagem é efetivamente exercitado em
+  execução [Kay93; GNU-Guia].
+- Kotlin: erros de tipo ou referência entre unidades impedem a compilação até serem corrigidos [KSpec].
 
 **Trade-off**
 - Smalltalk: flexibilidade iterativa em tempo de execução × garantia estática entre unidades antes de rodar.
 - Kotlin: segurança estática entre unidades compiladas × necessidade de satisfazer o compilador a cada alteração.
 
 ## Experimento
-- **Cenário sugerido (para vincular ao repositório):** trabalhar com múltiplas unidades/arquivos ou definições
-  separadas nas duas linguagens (por exemplo, duas unidades/arquivos em Kotlin compilados para a JVM e o
-  carregamento/uso de definições separadas em GNU Smalltalk 3.2.5), registrando os comandos e a saída.
-- **Arquivos e saída:** *preencher aqui os caminhos dos arquivos em `linguagem-historica/` e `linguagem-contemporanea/`,
-  os comandos exatos de execução e a saída obtida.*
-
-## Pontos em que a solução histórica ainda se destaca
-- A abordagem do Smalltalk mostra que nem toda linguagem precisa tratar a compilação de múltiplos trechos
-  como um processo isolado de "arquivos objeto + linker" desconectado do ambiente de execução [Kay93; GNU-Guia].
-
-## Referências
-- [Kay93] Kay, A. C. *The Early History of Smalltalk*. HOPL-II, 1993. https://worrydream.com/EarlyHistoryOfSmalltalk/
-- [GNU-Guia] Free Software Foundation. *GNU Smalltalk User's Guide*. https://www.gnu.org/software/smalltalk/manual/
-- [Fedora13] Fedora Project. *Update: gnu-smalltalk-3.2.5* (descrição do pacote), 2013. https://lists.fedoraproject.org/pipermail/package-announce/2013-June/109510.html
-- [KSpec] Akhin, M.; Belyaev, M. et al. *Kotlin language specification: Kotlin/Core*. https://kotlinlang.org/spec/introduction.html
-- [JB11] JetBrains. *Why JetBrains needs Kotlin*, 2011. https://blog.jetbrains.com/kotlin/2011/08/why-jetbrains-needs-kotlin/
-- [KRel] JetBrains. Kotlin v2.4.21 (release). https://github.com/JetBrains/kotlin/releases/tag/v2.4.21
+- **Objetivo / conceito testado:** ilustrar o trabalho com múltiplas unidades/arquivos ou execução modular nas duas
+  linguagens (`base = 50` e `bonus = 25`, resultando em `75`), comparando a compilação para artefato JVM
+  (`.jar`) com `kotlinc` (2.4.21) e referência a unidades/módulos com a execução de script/trechos modulares
+  no GNU Smalltalk 3.2.5 (`gst`).
+- **Arquivos:** `linguagem-historica/modularizacao/25-compilacao-separada.st` e `linguagem-contemporanea/modularizacao/25-compilacao-separada.kt`.
+- **Entrada:** valores `base = 50` e `bonus = 25` (`ModuloAuxiliar.calcularBonus(50, 25)` em Kotlin e cálculo/saída em `25-compilacao-separada.st` no GNU Smalltalk).
+- **Saída observada (Kotlin 2.4.21 — `25-compilacao-separada.kt`):**
+  ```text
+  Compilacao separada (Kotlin/JVM) -> total: 75
